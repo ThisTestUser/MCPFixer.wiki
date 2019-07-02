@@ -1,3 +1,5 @@
+**Note: This page should be viewed after the tutorial page!**
+
 This tutorial assumes you are using Eclipse. If you aren't, you will have to figure out how to add the files on your own.
 
 Delete the "Server" project. You won't need to compile it.
