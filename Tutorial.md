@@ -13,6 +13,7 @@ First, we got to update some of the JAR files used in the process. You are remov
 * SpecialSource - Replace with MCPConfig/build/libraries/net/md-5/SpecialSource
 
 ## Configs
+Download the correct mappings for your version [here](http://export.mcpbot.bspk.rs/). Extract all the files to your conf folder. fields.csv, methods.csv, and params.csv should be replaced.
 
 Go to mcp940/conf. Delete patches (the entire folder), exceptor.json, joined.exc, joined.srg, and STATIC_METHODS.txt.
 
