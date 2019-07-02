@@ -74,8 +74,8 @@ CmdExceptorDry = %s -jar %s --jarIn {input} --mapIn {conf} --log {log} --lvt=LVT
 and replace with:
 
 ```
-CmdExceptor   = %s -jar %s --in {input} --out {output} --ctr {conf} --acc {conf} --exc {conf} --log {log} --generateParams --lvt=LVT
-CmdExceptorDry = %s -jar %s --in {input} --ctr {conf} --acc {conf} --exc {conf} --log {log} --lvt=LVT
+CmdExceptor   = %s -jar %s --in {input} --out {output} --ctr {conf} --acc {acc} --exc {exc} --log {log} --lvt=LVT
+CmdExceptorDry = %s -jar %s --in {input} --ctr {conf} --acc {acc} --exc {exc} --log {log} --lvt=LVT
 ```
 For 1.14 and up, search for IgnorePkg, and delete com from the list.
 
