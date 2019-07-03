@@ -142,7 +142,7 @@ exc=exe[side], log=exclogdry[side])
 In total, you should have replaced code 4 times and deleted one line. Keep in mind your indents, as your decompile.bat will fail with a compile error if you don't. To be safe, copy the indent from the previous line and then type the code out.
 
 ## Conclusion
-At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere. If you decompiling a version after 1.14.2, there may need to be future changes that aren't addressed here.
+At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere. If you decompiling a version after 1.14.3, there may need to be future changes that aren't addressed here.
 
 Remember the decompiled Minecraft code or any MCP code may not be distributed.
 
