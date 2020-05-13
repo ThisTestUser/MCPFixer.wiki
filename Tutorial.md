@@ -7,6 +7,8 @@ Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig/tree/7899b97e
 
 Note that the latest version of MCPConfig bugs out when trying to apply the client patches. You must use the link above to access the last version that works.
 
+(Note: It is possible to get the SRG file from the latest version of MCPConfig by running gradlew :VERSION:makeSRG. Look around in build.gradle to generate the mapping files you need. You'll also need a way to find the correct version of the libraries to use.)
+
 ## JARs
 First, we got to update some of the JAR files used in the process. You are removing the JARs from mcp940/runtime/bin and adding (and renaming) them from MCPConfig/build/libraries. Note that if you only ran the gradle command for your version, you should see only one version of the JAR there.
 
