@@ -151,5 +151,46 @@ At this point, you should run decompile.bat and everything should work properly.
 
 Remember the decompiled Minecraft code or any MCP code may not be distributed.
 
+## 1.14.4 Decompiler errors
+There seems to be some errors with the 1.14.4 code. Here are the fixes:
 
+Go to block/PistonBlock.java. Find
+
+```
+Direction direction = extending ? direction : direction.getOpposite();
+```
+
+and replace with
+
+```
+Direction direction1 = extending ? direction : direction.getOpposite();
+```
+
+Find
+
+```
+blockpos3 = blockpos3.offset(direction);
+```
+
+and replace with
+
+```
+blockpos3 = blockpos3.offset(direction1);
+```
+
+In client/gui/widget/OptionSlider.java, there are 3 errors caused by duplicate names. Rename options to option like this:
+
+```
+private final SliderPercentageOption option;
+```
+
+Also make sure your code matches these two lines:
+
+```
+this.option.func_216727_a(this.options, this.option.func_216725_b(this.value));
+```
+
+```
+this.setMessage(this.option.func_216730_c(this.options));
+```
 
