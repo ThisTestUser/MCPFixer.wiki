@@ -12,7 +12,7 @@ Note that the latest version of MCPConfig bugs out when trying to apply the clie
 ## JARs
 First, we got to update some of the JAR files used in the process. You are removing the JARs from mcp940/runtime/bin and adding (and renaming) them from MCPConfig/build/libraries. Note that if you only ran the gradle command for your version, you should see only one version of the JAR there.
 
-If you are decompiling MC 1.15.2, you should use ForgeFlower 1.5.380.39, which you get when you run gradlew for 1.15.1.
+If you are decompiling MC 1.15.2, you should use ForgeFlower 1.5.380.39, which you get when you run gradlew for MC 1.15.1.
 
 * FernFlower - Replace with MCPConfig/build/libraries/net/minecraftforge/forgeflower
 * MCInjector - Replace with MCPConfig/build/libraries/de/oceanlabs/mcp/mcinjector
@@ -153,6 +153,6 @@ In total, you should have replaced code 4 times and deleted one line. Keep in mi
 ## Conclusion
 At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere. If you are decompiling a version after 1.14.4, there may need to be future changes that aren't addressed here.
 
-It seems that 1.15.2 has some problems with the code. Using the version of ForgeFlower mentioned at the top will allow the code to have as few errors as possible. You should be able to fix these errors, though.
+If you are decompiling 1.15.2, you may run into some errors in the "recompiling" step. Using the version of ForgeFlower mentioned at the top will allow the code to have as few errors as possible. You should be able to fix these errors, though.
 
 Remember the decompiled Minecraft code or any MCP code may not be distributed.
