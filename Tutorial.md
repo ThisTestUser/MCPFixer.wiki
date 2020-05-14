@@ -7,12 +7,12 @@ Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig/tree/7899b97e
 
 Note that the latest version of MCPConfig bugs out when trying to apply the client patches. You must use the link above to access the last version that works.
 
-(Note: It is possible to get the SRG file from the latest version of MCPConfig by running gradlew :VERSION:makeSRG. Look around in build.gradle to generate the mapping files you need. You'll also need a way to find the correct version of the libraries to use.)
+(It is possible to get the SRG file from the latest version of MCPConfig by running gradlew :VERSION:makeSRG. Look around in build.gradle to generate the mapping files you need. You'll also need a way to find the correct version of the libraries to use.)
 
 ## JARs
 First, we got to update some of the JAR files used in the process. You are removing the JARs from mcp940/runtime/bin and adding (and renaming) them from MCPConfig/build/libraries. Note that if you only ran the gradle command for your version, you should see only one version of the JAR there.
 
-If you are decompiling MC 1.15.2, you should use ForgeFlower 1.5.380.39, which you get when you run gradlew for MC 1.15.1.
+If you are decompiling MC 1.15.2, you should use ForgeFlower 1.5.380.40 instead of 1.5.380.44. You can download that here: http://files.minecraftforge.net/maven/net/minecraftforge/forgeflower/
 
 * FernFlower - Replace with MCPConfig/build/libraries/net/minecraftforge/forgeflower
 * MCInjector - Replace with MCPConfig/build/libraries/de/oceanlabs/mcp/mcinjector
@@ -151,8 +151,6 @@ forkcmd = self.cmdexceptordry.format(input=excinputdry[side], conf=excconf[side]
 In total, you should have replaced code 4 times and deleted one line. Keep in mind your indents, as your decompile.bat will fail with a compile error if you don't. To be safe, copy the indent from the previous line and then type the code out.
 
 ## Conclusion
-At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere. If you are decompiling a version after 1.14.4, there may need to be future changes that aren't addressed here.
+At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere. If you are decompiling a version after 1.15.2, there may need to be future changes that aren't addressed here.
 
-If you are decompiling 1.15.2, you may run into some errors in the "recompiling" step. Using the version of ForgeFlower mentioned at the top will allow the code to have as few errors as possible. You should be able to fix these errors, though.
-
-Remember the decompiled Minecraft code or any MCP code may not be distributed.
+Remember that the decompiled Minecraft code may not be distributed.
