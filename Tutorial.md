@@ -3,9 +3,7 @@
 ## Starting Up
 The first thing you want to do is download mcp940.zip from MCP's servers. This will serve as a starting point for our custom fixes. Extract all files to a folder and open up mcp940/conf/version.cfg. Replace 9.40 with something else (e.g. 9.41) and set the client and server version to the version you want to decompile.
 
-Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig/tree/7899b97e5f99da0ebce0a74d96eea614ecb91ce2) and run "gradlew :VERSION:projectClientApplyPatches" (replace VERSION with your version) using a command prompt or whatever your operating system has. You should actually see the source at versions/VERSION/projects/client/src, but if you want MCP style code, keep going.
-
-Note that the latest version of MCPConfig bugs out when trying to apply the client patches. You must use the link above to access the last version that works.
+Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig) and run "gradlew :VERSION:projectClientApplyPatches" (replace VERSION with your version) using a command prompt or whatever your operating system has. You should actually see the source at versions/VERSION/projects/client/src, but if you want MCP style code, keep going.
 
 (It is possible to get the SRG file from the latest version of MCPConfig by running gradlew :VERSION:makeSRG. Look around in build.gradle to generate the mapping files you need. You'll also need a way to find the correct version of the libraries to use.)
 
