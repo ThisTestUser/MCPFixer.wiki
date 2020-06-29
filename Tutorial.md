@@ -49,6 +49,8 @@ For the patches, you will need my program to reformat them to the MCP format. Ru
 
 Then, go to mcp.cfg.
 
+Delete the line starting with "UpdateUrl", as MCP won't be receiving updates anymore.
+
 Check for this part:
 
 ```
