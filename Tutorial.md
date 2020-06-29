@@ -5,7 +5,7 @@ The first thing you want to do is download mcp940.zip from MCP's servers. This w
 
 Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig) and run "gradlew :VERSION:projectClientApplyPatches" (replace VERSION with your version) using a command prompt or whatever your operating system has. You should actually see the source at versions/VERSION/projects/client/src, but if you want MCP style code, keep going.
 
-(It is possible to get the SRG file from the latest version of MCPConfig by running gradlew :VERSION:makeSRG. Look around in build.gradle to generate the mapping files you need. You'll also need a way to find the correct version of the libraries to use.)
+If you are unwilling to run this command (as it does take a long time), you may run gradlew :VERSION:makeSRG to get the joined.srg file, and you may look in config.json (same folder as joined.tsrg) for the library versions. Use Forge's maven (https://files.minecraftforge.net/maven) to download the files. For access.txt and exceptions.txt, run gradlew :VERSION:fixAccessLevels and gradlew :VERSION:makeExceptions respectively, although both files are empty as of 1.16.1.
 
 ## JARs
 First, we got to update some of the JAR files used in the process. You are removing the JARs from mcp940/runtime/bin and adding (and renaming) them from MCPConfig/build/libraries. Note that if you only ran the gradle command for your version, you should see only one version of the JAR there.
@@ -153,4 +153,4 @@ At this point, you should run decompile.bat and everything should work properly.
 
 Note: If you encounter errors while recompiling and you do not see any "patch apply failed" errors, do **not** open an issue here. This means that there is an error with the MCP mappings you got from MCPBot, and you most likely are using mappings that were not prescribed for your version.
 
-Remember that the decompiled Minecraft code may not be distributed.
+Remember that the decompiled Minecraft code may not be distributed. If you wish to make mods for Minecraft that require being able to edit the base code whenever you want (you know what I mean), I highly recommend you use Fabric. It is much less burdensome and you can easily update to a newer version of Minecraft.
