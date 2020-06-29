@@ -10,8 +10,6 @@ Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig) and run "gra
 ## JARs
 First, we got to update some of the JAR files used in the process. You are removing the JARs from mcp940/runtime/bin and adding (and renaming) them from MCPConfig/build/libraries. Note that if you only ran the gradle command for your version, you should see only one version of the JAR there.
 
-If you are decompiling MC 1.15.2, you should use ForgeFlower 1.5.380.40 instead of 1.5.380.44. You can download that here: http://files.minecraftforge.net/maven/net/minecraftforge/forgeflower/
-
 * FernFlower - Replace with MCPConfig/build/libraries/net/minecraftforge/forgeflower
 * MCInjector - Replace with MCPConfig/build/libraries/de/oceanlabs/mcp/mcinjector
 * SpecialSource - Replace with MCPConfig/build/libraries/net/md-5/SpecialSource
@@ -86,6 +84,8 @@ CmdExceptorDry = %s -jar %s --in {input} --ctr {conf} --acc {acc} --exc {exc} --
 ```
 For 1.14 and up, search for IgnorePkg, and delete com from the list.
 
+For 1.15.2 and up, add "-isl=0" after "-jvn=1" at the line beginning with "CmdFernflower".
+
 ## Commands.py
 **It is highly recommended to use Notepad++ to do the following edits.**
 
@@ -149,6 +149,8 @@ forkcmd = self.cmdexceptordry.format(input=excinputdry[side], conf=excconf[side]
 In total, you should have replaced code 4 times and deleted one line. Keep in mind your indents, as your decompile.bat will fail with a compile error if you don't. To be safe, copy the indent from the previous line and then type the code out.
 
 ## Conclusion
-At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere. If you are decompiling a version after 1.15.2, there may need to be future changes that aren't addressed here.
+At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere. If you are decompiling a version after 1.16.1, there may need to be future changes that aren't addressed here.
+
+Note: If you encounter errors while recompiling and you do not see any "patch apply failed" errors, do **not** open an issue here. This means that there is an error with the MCP mappings you got from MCPBot, and you most likely are using mappings that were not prescribed for your version.
 
 Remember that the decompiled Minecraft code may not be distributed.
