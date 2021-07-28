@@ -1,9 +1,10 @@
 **Note: VERSION refers to the version you want to decompile, like 1.13.**
 
 ## Starting Up
+**This guide is for older Minecraft versions. I last updated this for 1.16.1.**
 The first thing you want to do is download mcp940.zip from MCP's servers. This will serve as a starting point for our custom fixes. Extract all files to a folder and open up mcp940/conf/version.cfg. Replace 9.40 with something else (e.g. 9.41) and set the client and server version to the version you want to decompile.
 
-Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig) and run "gradlew :VERSION:projectClientApplyPatches" (replace VERSION with your version) using a command prompt or whatever your operating system has. You should actually see the source at versions/VERSION/projects/client/src, but if you want MCP style code, keep going.
+Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig/commit/3d06ac3ed73745275458c4087e018937fce525d2) and run "gradlew :VERSION:projectClientApplyPatches" (replace VERSION with your version) using a command prompt or whatever your operating system has. You should actually see the source at versions/VERSION/projects/client/src, but if you want MCP style code, keep going.
 
 If you are unwilling to run this command (as it does take a long time), you may run gradlew :VERSION:makeSRG to get the joined.srg file, and you may look in config.json (same folder as joined.tsrg) for the library versions. Use Forge's maven (https://files.minecraftforge.net/maven) to download the files. For access.txt and exceptions.txt, run gradlew :VERSION:fixAccessLevels and gradlew :VERSION:makeExceptions respectively, although both files are empty as of 1.16.1.
 
