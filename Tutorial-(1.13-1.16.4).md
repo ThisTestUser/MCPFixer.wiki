@@ -1,16 +1,28 @@
 **Note: VERSION refers to the version you want to decompile, like 1.13.**
 
 ## Starting Up
-**This guide is for older Minecraft versions. I last updated this for 1.16.1.**
+**This guide is for versions 1.13-1.16.4.**
 
 The first thing you want to do is download mcp940.zip from MCP's servers. This will serve as a starting point for our custom fixes. Extract all files to a folder and open up mcp940/conf/version.cfg. Replace 9.40 with something else (e.g. 9.41) and set the client and server version to the version you want to decompile.
 
 Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig/tree/3d06ac3ed73745275458c4087e018937fce525d2) and run "gradlew :VERSION:projectClientApplyPatches" (replace VERSION with your version) using a command prompt or whatever your operating system has. You should actually see the source at versions/VERSION/projects/client/src, but if you want MCP style code, keep going.
 
-If you are unwilling to run this command (as it does take a long time), you may run gradlew :VERSION:makeSRG to get the joined.srg file, and you may look in config.json (same folder as joined.tsrg) for the library versions. Use Forge's maven (https://files.minecraftforge.net/maven) to download the files. For access.txt and exceptions.txt, run gradlew :VERSION:fixAccessLevels and gradlew :VERSION:makeExceptions respectively, although both files are empty as of 1.16.1.
+As an alternative to the above (which skips the decompiling), you may run gradlew :VERSION:makeSRG to get the joined.srg file and for access.txt and exceptions.txt, run gradlew :VERSION:fixAccessLevels and gradlew :VERSION:makeExceptions respectively, although both files are empty as of 1.16.4.
+
+For the 3 required library JARs, you need to find config.json (same folder as joined.tsrg). This will give you the versions of all the libraries required (which are listed below, ignore any other libraries).
+
+In order to find the JAR you need, you need to figure out the exact link. Example links for MCInjector and ForgeFlower are below:
+
+https://maven.minecraftforge.net/net/minecraftforge/forgeflower/1.5.478.16/forgeflower-1.5.478.16.jar
+
+https://maven.minecraftforge.net/de/oceanlabs/mcp/mcinjector/3.8.0/mcinjector-3.8.0.jar
+
+Note that you MUST have the correct version as specified in config.json.
+
+For SpecialSource, you should lookup your version at maven.org, and download the shaded jar: https://repo1.maven.org/maven2/net/md-5/SpecialSource/
 
 ## JARs
-First, we got to update some of the JAR files used in the process. You are removing the JARs from mcp940/runtime/bin and adding (and renaming) them from MCPConfig/build/libraries. Note that if you only ran the gradle command for your version, you should see only one version of the JAR there.
+First, we got to update some of the JAR files used in the process. You are removing the JARs from mcp940/runtime/bin and adding (and renaming) them from MCPConfig/build/libraries (or the location you downloaded the JARs at). You can double check if the version is correct through config.json.
 
 * FernFlower - Replace with MCPConfig/build/libraries/net/minecraftforge/forgeflower
 * MCInjector - Replace with MCPConfig/build/libraries/de/oceanlabs/mcp/mcinjector
