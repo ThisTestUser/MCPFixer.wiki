@@ -8,6 +8,8 @@ If you only decompiled the client JAR (Warning: No support will be provided for 
 
 Then, remove all unresolved libraries, and then add **ALL** libraries that are in jars/libraries. This includes libraries with the word "natives" in it (if it is a JAR).
 
+Also add the vanilla JAR in jars/versions.
+
 Add the natives folder to the "Native Libraries" section of 1.XX.jar. For example:
 
 ![](https://user-images.githubusercontent.com/15678918/60550995-dbccd480-9cf7-11e9-8c2a-0830c14d53bf.PNG)
