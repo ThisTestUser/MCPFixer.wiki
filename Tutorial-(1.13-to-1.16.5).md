@@ -1,13 +1,13 @@
 **Note: VERSION refers to the version you want to decompile, like 1.13.**
 
 ## Starting Up
-**This guide is for versions 1.13-1.16.4.**
+**This guide is for versions 1.13-1.16.5.**
 
 The first thing you want to do is download mcp940.zip from MCP's servers. This will serve as a starting point for our custom fixes. Extract all files to a folder and open up mcp940/conf/version.cfg. Replace 9.40 with something else (e.g. 9.41) and set the client and server version to the version you want to decompile.
 
-Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig/tree/0cdc6055297f0b30cf3e27e59317f229a30863a6) and run "gradlew :VERSION:projectClientApplyPatches" (replace VERSION with your version) using a command prompt or whatever your operating system has. You should actually see the source at versions/VERSION/projects/client/src, but if you want MCP style code, keep going.
+Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig/tree/0cdc6055297f0b30cf3e27e59317f229a30863a6) (you MUST use this version, not the newest) and run "gradlew :VERSION:projectClientApplyPatches" (replace VERSION with your version) using a command prompt or whatever your operating system has. You should actually see the source at versions/VERSION/projects/client/src, but if you want MCP style code, keep going.
 
-As an alternative to the above (which will take a long time), you may run gradlew :VERSION:makeSRG to get the joined.srg file and for access.txt and exceptions.txt, run gradlew :VERSION:fixAccessLevels and gradlew :VERSION:makeExceptions respectively, although both files are empty as of 1.16.4.
+As an alternative to the above (which will take a long time), you may run gradlew :VERSION:makeSRG to get the joined.srg file and for access.txt and exceptions.txt, run gradlew :VERSION:fixAccessLevels and gradlew :VERSION:makeExceptions respectively, although both files are empty as of 1.16.5.
 
 If you have not ran the ClientApplyPatches command, you will need to get the libraries manually. For the 3 required library JARs, you need to find config.json (same folder as joined.tsrg). This will give you the versions of all the libraries required (which are listed below, ignore any other libraries).
 
@@ -33,9 +33,13 @@ The files you moved should have the same names as the files you deleted!
 ## Configs
 For 1.15.2 and below, download the correct mappings for your version [here](http://export.mcpbot.bspk.rs/). Extract all the files to your conf folder. fields.csv, methods.csv, and params.csv should be replaced. Note that for 1.15.2, you can use 1.15.1 mappings.
 
-For 1.16 and above, you should use the mappings you would normally use when setting up a Forge mod. Download the Forge MDK and hop into build.gradle. Look for the mapping channel and the version. Then, use the link below and replace with your date and version. Note that the version does not have to be the one you're decompiling: The link below is actually used for Forge 1.16.4.
+For 1.16 to 1.16.4, you should use the mappings you would normally use when setting up a Forge mod. Download the Forge MDK and hop into build.gradle. Look for the mapping channel and the version. Then, use the link below and replace with your date and version. Note that the version does not have to be the one you're decompiling: The link below is actually used for Forge 1.16.4.
 
 https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_snapshot/20201028-1.16.3/mcp_snapshot-20201028-1.16.3.zip
+
+For 1.16.5, use the link below:
+
+https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_snapshot/20210309-1.16.5/mcp_snapshot-20210309-1.16.5.zip
 
 Go to mcp940/conf. Delete patches (the entire folder), exceptor.json, joined.exc, joined.srg, and STATIC_METHODS.txt.
 
