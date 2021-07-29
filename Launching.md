@@ -2,7 +2,9 @@
 
 This tutorial assumes you are using Eclipse. If you aren't, you will have to figure out how to add the files on your own.
 
-Delete the "Server" project. You won't need to compile it.
+Launch Eclipse. Find your mcp folder and use the eclipse folder inside it as the workspace location.
+
+If you only decompiled the client JAR (Warning: No support will be provided for decompiling the server JAR), you can safely delete the Server project.
 
 Then, remove all unresolved libraries, and then add **ALL** libraries that are in jars/libraries. This includes libraries with the word "natives" in it (if it is a JAR).
 
