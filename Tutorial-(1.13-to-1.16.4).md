@@ -22,7 +22,7 @@ Note that you MUST have the correct version as specified in config.json.
 For SpecialSource, you should lookup your version at maven.org, and download the shaded jar: https://repo1.maven.org/maven2/net/md-5/SpecialSource/
 
 ## JARs
-First, we got to update some of the JAR files used in the process. You are removing the JARs from mcp940/runtime/bin and adding (and renaming) them from MCPConfig/build/libraries (or the location you downloaded the JARs at). You can double check if the version is correct through config.json.
+First, we need to update some of the JAR files used in the process. You are removing the JARs from mcp940/runtime/bin and adding (and renaming) them from MCPConfig/build/libraries (or the location you downloaded the JARs at). You can double check if the version is correct through config.json.
 
 * FernFlower - Replace with MCPConfig/build/libraries/net/minecraftforge/forgeflower
 * MCInjector - Replace with MCPConfig/build/libraries/de/oceanlabs/mcp/mcinjector
@@ -166,11 +166,11 @@ and replace with
 forkcmd = self.cmdexceptordry.format(input=excinputdry[side], conf=excconf[side], acc=access[side], exc=exe[side], log=exclogdry[side])
 ```
 
-In total, you should have replaced code 4 times and deleted one line. Keep in mind your indents, as your decompile.bat will fail with a compile error if you don't. To be safe, copy the indent from the previous line and then type the code out.
+In total, you should have replaced code 4 times and deleted one line. Keep in mind your indents, as your decompile.bat will fail quickly with a compile error if you don't. To be safe, copy the indent from the previous line and then type the code out.
 
 ## Conclusion
-At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere. If you are decompiling a version after 1.16.1, there may need to be future changes that aren't addressed here.
+At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere.
 
-Note: If you encounter errors while recompiling and you do not see any "patch apply failed" errors, do **not** open an issue here. This means that there is an error with the MCP mappings you got from MCPBot, and you most likely are using mappings that were not prescribed for your version.
+Note: If you encounter errors while recompiling and you do not see any "patch apply failed" errors, do **not** open an issue here. This means that there are errors with the MCP mappings you got from MCPBot, and you most likely are using mappings that were not prescribed for your version.
 
-Remember that the decompiled Minecraft code may not be distributed. If you wish to make mods for Minecraft that require being able to edit the base code whenever you want (you know what I mean), I highly recommend you use Fabric. It is much less burdensome and you can easily update to a newer version of Minecraft.
+Remember that the decompiled Minecraft code may not be distributed. If you wish to make mods for Minecraft that require being able to edit the base code whenever you want, I highly recommend you use Fabric. It is much less burdensome and you can easily update to a newer version when needed.
