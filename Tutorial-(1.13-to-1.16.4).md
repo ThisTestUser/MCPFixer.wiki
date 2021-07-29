@@ -63,7 +63,7 @@ PK: com/mojang/blaze3d/platform com/mojang/blaze3d/platform
 ```
 From MCPConfig/versions/VERSION, add constructors.txt.
 
-For the patches, you will need my program to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/VERSION" -o "YOUR_PATH/mcp940/conf"```.
+For the patches, you will need my program (downloadable in the releases section of this repo) to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/VERSION" -o "YOUR_PATH/mcp940/conf"```.
 
 Then, go to mcp.cfg.
 
