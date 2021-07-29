@@ -7,11 +7,11 @@ The first thing you want to do is download mcp940.zip from MCP's servers. This w
 
 Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig/tree/3d06ac3ed73745275458c4087e018937fce525d2) and run "gradlew :VERSION:projectClientApplyPatches" (replace VERSION with your version) using a command prompt or whatever your operating system has. You should actually see the source at versions/VERSION/projects/client/src, but if you want MCP style code, keep going.
 
-As an alternative to the above (which skips the decompiling), you may run gradlew :VERSION:makeSRG to get the joined.srg file and for access.txt and exceptions.txt, run gradlew :VERSION:fixAccessLevels and gradlew :VERSION:makeExceptions respectively, although both files are empty as of 1.16.4.
+As an alternative to the above (which will take a long time), you may run gradlew :VERSION:makeSRG to get the joined.srg file and for access.txt and exceptions.txt, run gradlew :VERSION:fixAccessLevels and gradlew :VERSION:makeExceptions respectively, although both files are empty as of 1.16.4.
 
-For the 3 required library JARs, you need to find config.json (same folder as joined.tsrg). This will give you the versions of all the libraries required (which are listed below, ignore any other libraries).
+If you have not ran the ClientApplyPatches command, you will need to get the libraries manually. For the 3 required library JARs, you need to find config.json (same folder as joined.tsrg). This will give you the versions of all the libraries required (which are listed below, ignore any other libraries).
 
-In order to find the JAR you need, you need to figure out the exact link. Example links for MCInjector and ForgeFlower are below:
+In order to find the JAR you need, you need to figure out the exact link. Example links for MCInjector and ForgeFlower are below (swap out the version number for your version):
 
 https://maven.minecraftforge.net/net/minecraftforge/forgeflower/1.5.478.16/forgeflower-1.5.478.16.jar
 
@@ -31,7 +31,11 @@ First, we got to update some of the JAR files used in the process. You are remov
 The files you moved should have the same names as the files you deleted!
 
 ## Configs
-Download the correct mappings for your version [here](http://export.mcpbot.bspk.rs/). Extract all the files to your conf folder. fields.csv, methods.csv, and params.csv should be replaced. Note that if the correct mappings don't exist, use the version closest to it (e.g. If 1.15.2 mappings don't exist, use 1.15.1 mappings).
+For 1.15.2 and below, download the correct mappings for your version [here](http://export.mcpbot.bspk.rs/). Extract all the files to your conf folder. fields.csv, methods.csv, and params.csv should be replaced. Note that for 1.15.2, you can use 1.15.1 mappings.
+
+For 1.16 and above, you should use the mappings you would normally use when setting up a Forge mod. Download the Forge MDK and hop into build.gradle. Look for the mapping channel and the version. Then, use the link below and replace with your date and version. Note that the version does not have to be the one you're decompiling: The link below is actually used for Forge 1.16.4.
+
+https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_snapshot/20201028-1.16.3/mcp_snapshot-20201028-1.16.3.zip
 
 Go to mcp940/conf. Delete patches (the entire folder), exceptor.json, joined.exc, joined.srg, and STATIC_METHODS.txt.
 
