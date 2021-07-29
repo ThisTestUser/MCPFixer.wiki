@@ -15,7 +15,7 @@ In order to find the JAR you need, you need to figure out the exact link. Exampl
 
 https://maven.minecraftforge.net/net/minecraftforge/forgeflower/1.5.478.16/forgeflower-1.5.478.16.jar
 
-https://maven.minecraftforge.net/de/oceanlabs/mcp/mcinjector/3.8.0/mcinjector-3.8.0.jar
+https://maven.minecraftforge.net/de/oceanlabs/mcp/mcinjector/3.8.0/mcinjector-3.8.0-fatjar.jar
 
 Note that you MUST have the correct version as specified in config.json.
 
