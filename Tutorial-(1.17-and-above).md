@@ -20,9 +20,13 @@ https://maven.minecraftforge.net/net/minecraftforge/lex/vignette/0.2.0.10/vignet
 
 Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar, fernflower.jar, and specialsource.jar. Rename forgeflower to fernflower.jar and vignette to vignette.jar. Then drag them inside the bin bolder.
 
+Go to MCPConfig/build/libraries. Copy the "ca" folder (which should only have 4 JARs inside that start with "java-objc-bridge") to mcp940/jars/libraries. You will need to create the libraries folder.
+
 ## MCP Mappings
 The next part is to get the latest MCP mappings for 1.17. GO to mcp940/conf, and delete the entire patches folder, exceptor.json, joined.exc, joined.srg, STATIC_METHODS.txt, as well as fields.csv, methods.csv, and params.csv. You should already have the tsrg and the libraries text file from earlier.
 
 For methods.csv and fields.csv, you will need to run Forge MDK. Download Forge MDK from https://files.minecraftforge.net/net/minecraftforge/forge/ that matches your Minecraft version (any Forge version works). Once downloaded, extract and run gradlew setupDecompWorkspace. This will generate the mapping files at C:/Users/USERNAME/.gradle/caches/forge_gradle/mcp_repo/net/minecraft/mapping/VERSION. Open up that zip and extract the files to the conf folder.
 
+For params.csv, the mappings do not currently contain any parameter information. Create a new txt file with only "param,name,side" (without quotes) as its contents and rename to params.csv.
 
+For the patches, you will need my program (downloadable in the releases section of this repo) to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/VERSION" -o "YOUR_PATH/mcp940/conf"```. Make sure to check if the program is the latest version released before running the fixer.
