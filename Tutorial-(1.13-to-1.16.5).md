@@ -9,7 +9,7 @@ Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig/tree/0cdc6055
 
 As an alternative to the above (which will take a long time), you may run gradlew :VERSION:makeSRG to get the joined.srg file and for access.txt and exceptions.txt, run gradlew :VERSION:fixAccessLevels and gradlew :VERSION:makeExceptions respectively, although both files are empty as of 1.16.5.
 
-If you have not ran the ClientApplyPatches command, you will need to get the libraries manually. For the 3 required library JARs, you need to find config.json (same folder as joined.tsrg). This will give you the versions of all the libraries required (which are listed below, ignore any other libraries).
+If you have not ran the ClientApplyPatches command, you will need to get the libraries manually. For the 3 required library JARs, you need to find config.json (same folder as joined.tsrg, at MCPConfig/versions/release/VERSION). This will give you the versions of all the libraries required (which are listed below, ignore any other libraries).
 
 In order to find the JAR you need, you need to figure out the exact link. Example links for MCInjector and ForgeFlower are below (swap out the version number for your version):
 
@@ -65,7 +65,7 @@ PK: com/mojang com/mojang
 PK: com/mojang/blaze3d com/mojang/blaze3d
 PK: com/mojang/blaze3d/platform com/mojang/blaze3d/platform
 ```
-From MCPConfig/versions/VERSION, add constructors.txt.
+From MCPConfig/versions/release/VERSION, add constructors.txt.
 
 For the patches, you will need my program (downloadable in the releases section of this repo) to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/VERSION" -o "YOUR_PATH/mcp940/conf"```.
 
