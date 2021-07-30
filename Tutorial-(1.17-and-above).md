@@ -23,6 +23,6 @@ Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar,
 ## MCP Mappings
 The next part is to get the latest MCP mappings for 1.17. GO to mcp940/conf, and delete the entire patches folder, exceptor.json, joined.exc, joined.srg, STATIC_METHODS.txt, as well as fields.csv, methods.csv, and params.csv. You should already have the tsrg and the libraries text file from earlier.
 
-
+For methods.csv and fields.csv, you will need to run Forge MDK. Download Forge MDK from https://files.minecraftforge.net/net/minecraftforge/forge/ that matches your Minecraft version (any Forge version works). Once downloaded, extract and run gradlew setupDecompWorkspace. This will generate the mapping files at C:/Users/USERNAME/.gradle/caches/forge_gradle/mcp_repo/net/minecraft/mapping/VERSION. Open up that zip and extract the files to the conf folder.
 
 
