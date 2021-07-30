@@ -30,3 +30,35 @@ For methods.csv and fields.csv, you will need to run Forge MDK. Download Forge M
 For params.csv, the mappings do not currently contain any parameter information. Create a new txt file with only "param,name,side" (without quotes) as its contents and rename to params.csv.
 
 For the patches, you will need my program (downloadable in the releases section of this repo) to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/VERSION" -o "YOUR_PATH/mcp940/conf"```. Make sure to check if the program is the latest version released before running the fixer.
+
+The following steps involve patching the code and config used to run MCP. This is necessary since the JARs used for decompiling and remapping now accept tsrgs instead of srgs.
+
+## mcp.cfg
+This file is located at mcp940/conf/mcp.cfg.
+
+Find ```[EXCEPTOR]```. Add the following below:
+
+```
+XClientMappings = %(DirConf)s/obf_to_intermediate.tsrg
+XServerMappings = %(DirConf)s/obf_to_intermediate.tsrg
+XClientLibPath  = %(DirConf)s/joined.fernflower.libs.txt
+XServerLibPath  = %(DirConf)s/joined.fernflower.libs.txt
+```
+
+Find ```jsr305/```. There should be 2 results. Add ```;%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.0.0/java-objc-bridge-1.0.0.jar``` to the end of both lines.
+
+Search for ```IgnorePkg```. Delete com from that list.
+
+Delete the line starting with ```UpdateUrl```.
+
+Find ```SpecialSource```. Currently it links to specialsource.jar, so change it to vignette.jar. The latter jar replaces specialsource, and MCInjector has no replacement, as it isn't needed anymore.
+
+Find ```CmdSS```. Replace everything after the equals sign with ```%s -cp "{classpath}" -jar %s -i {injar} -o {outjar} -m {mapfile} --kill-source```.
+
+CmdSSReobf doesn't need to be modified, as reobfuscating isn't possible anyways.
+
+Find ```CmdFernFlower```. Replace everything after ```-jvn=1``` with ```-isl=0 -iib=1 -log=TRACE -cfg {libraries} {input} {output}```.
+
+Find ```CmdRecomp```. Look for 1.8, and replace with 16. This indicates that the resulting class files will require Java 16 to use.
+
+Even though 1.8 also appears in CmdRecompScala, you don't need to change it, as it isn't used anyways.
