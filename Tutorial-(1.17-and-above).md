@@ -12,3 +12,17 @@ Next, redirect the libraries inside the text file to where MCP will eventually d
 One exception to the above rule is the mergetool JAR. You should keep the original path that contains MCPConfig. Also, look at any library path that contains "libraries\org\lwjgl\lwjgl". If there are duplicate versions (for 1.17-1.17.1, both 3.2.1 and 3.2.2 exist), MCP will only download the latest version (this doesn't cause any issues), so redirect the older version to the original MCPConfig destination. This ends the optional step.
 
 ## Downloading Libraries
+In order to decompile properly, you need to use the libraries that Forge uses for decompiling. Go to MCPConfig/versions/release/VERSION/config.json to find the versions of the JARs you need to download. The JARs you need are forgeflower and vignette, the latter of which will replace SpecialSource. Use the below links to download the files, ensuring that you replace the version number with your version (you MUST use the correct version).
+
+https://maven.minecraftforge.net/net/minecraftforge/forgeflower/1.5.498.12/forgeflower-1.5.498.12.jar
+
+https://maven.minecraftforge.net/net/minecraftforge/lex/vignette/0.2.0.10/vignette-0.2.0.10.jar
+
+Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar, fernflower.jar, and specialsource.jar. Rename forgeflower to fernflower.jar and vignette to vignette.jar. Then drag them inside the bin bolder.
+
+## MCP Mappings
+The next part is to get the latest MCP mappings for 1.17. GO to mcp940/conf, and delete the entire patches folder, exceptor.json, joined.exc, joined.srg, STATIC_METHODS.txt, as well as fields.csv, methods.csv, and params.csv. You should already have the tsrg and the libraries text file from earlier.
+
+
+
+
