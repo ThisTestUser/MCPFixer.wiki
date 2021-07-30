@@ -31,7 +31,7 @@ For params.csv, the mappings do not currently contain any parameter information.
 
 For the patches, you will need my program (downloadable in the releases section of this repo) to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/VERSION" -o "YOUR_PATH/mcp940/conf"```. Make sure to check if the program is the latest version released before running the fixer.
 
-The following steps involve patching the code and config used to run MCP. This is necessary since the JARs used for decompiling and remapping now accept tsrgs instead of srgs.
+The following steps involve patching the code and config used to run MCP. This is necessary since the JARs used for decompiling and remapping now accept tsrgs instead of srgs. It is highly recommended to use Notepad++.
 
 ## mcp.cfg
 This file is located at mcp940/conf/mcp.cfg.
@@ -62,3 +62,62 @@ Find ```CmdFernFlower```. Replace everything after ```-jvn=1``` with ```-isl=0 -
 Find ```CmdRecomp```. Look for 1.8, and replace with 16. This indicates that the resulting class files will require Java 16 to use.
 
 Even though 1.8 also appears in CmdRecompScala, you don't need to change it, as it isn't used anyways.
+
+## commands.py
+This file is located at mcp940/runtime/commands.py. Remember that indentations are important in Python, so do not mess them up!
+
+Find ```self.checkcommand('mcinjector', '%s --version' % self.exceptor, java=True)```. Delete this line and the if statement above.
+
+Find ```self.has_srg = False```. Change False to True.
+
+Find and delete ```jarslwjgl.append(os.path.join(self.dirjars,self.mcLibraries['lwjgl_util']['filename']))```.
+
+Find ```# HINT: We read keys relevant to exceptor```. Add the following lines below:
+
+```
+self.xclientmappings = os.path.normpath(config.get('EXCEPTOR', 'XClientMappings'))
+self.xservermappings = os.path.normpath(config.get('EXCEPTOR', 'XServerMappings'))
+self.xclientlibpath = os.path.normpath(config.get('EXCEPTOR', 'XClientLibPath'))
+self.xserverlibpath = os.path.normpath(config.get('EXCEPTOR', 'XServerLibPath'))
+```
+
+Find ```self.has_exc = False```. Change False to True.
+
+Find ```def applyss(```. A couple of changes are needed in this function for this to work:
+
+Find ```cplk = {CLIENT: self.``` (right below def applyss) and paste the following lines above:
+
+```
+mapping = {CLIENT: self.xclientmappings, SERVER: self.xservermappings}
+libpath = {CLIENT: self.xclientlibpath, SERVER: self.xserverlibpath}
+```
+
+Find ```out_jar = {CLIENT: self.rgclient```. Replace the entire line with ```out_jar = {CLIENT: self.xclientout, SERVER: self.xclientout}[side]```. Normally, MCP would apply specialsource and then pass the output to MCInjector, but here we are directly passing the output to FernFlower.
+
+Find ```if srg_names:``` a few lines below. Delete the entire if statement and the else that is after it. You should have deleted 6 lines. Then delete the 2 lines where ```identifier``` and ```srg``` are set below.
+
+Right below are 2 lines that start with ```sscp =```. Delete both.
+
+The line right below should start with ```forkcmd = cmd.format(classpath=sscp,```. Replace the entire line with ```forkcmd = cmd.format(classpath=sscp, injar=in_jar, outjar=out_jar, identifier=identifier, mapfile=srg)```.
+
+Delete the 4 lines under the forkcmd line you just modified.
+
+Below ```self.runcmd(forkcmd)```, delete 3 lines below.
+
+Find ```def applyff(self, side):```. Make the following changes:
+
+Below ```pathsrclk =```, add ```libpath = {CLIENT: self.xclientlibpath, SERVER: self.xserverlibpath}```.
+
+Find ```forkcmd =``` a few lines below. Replace the entire line with ```forkcmd = self.cmdfernflower.format(input=ffinput[side], output=pathsrclk[side], libraries=libpath[side])```.
+
+Now go to ```if pkglk[side]:```. This is where package-info.class is added, but after 1.17, that was removed. Change the line to ```if False:```.
+
+Find ```def process_rename(self, side):```. Scroll down a bit until you see ```regexps = {```. The mapping format has changed since the switch to Mojang mappings, so replace the 3 lines below with the following (make sure the indents are correct):
+
+```
+'methods': re.compile(r'm_[0-9]+_'),
+'fields': re.compile(r'f_[0-9]+_'),
+'params': re.compile(r'p_[0-9]+_'),
+```
+
+Scroll down a bit more until you find ```# HINT: update reobf srg```. Delete the two ```updatefile``` lines that are below the comment, which should contain ```reoblk``` and ```excmeta```, respectively.
