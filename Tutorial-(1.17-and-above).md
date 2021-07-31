@@ -121,3 +121,27 @@ Find ```def process_rename(self, side):```. Scroll down a bit until you see ```r
 ```
 
 Scroll down a bit more until you find ```# HINT: update reobf srg```. Delete the two ```updatefile``` lines that are below the comment, which should contain ```reoblk``` and ```excmeta```, respectively.
+
+If your default installation is not Java 16, you will need it to recompile correctly. First, download JDK 16 (preferably the compressed archive), and keep in mind the location where you extracted it.
+
+Then, find ```self.cmdrecomp =```, and above it, define a new variable by adding in a line, replacing YOUR_JDK_PATH with the path to JDK 16:
+
+```self.cmdjavac116 = r'"YOUR_JDK_PATH\bin\javac"'```
+
+Note that the 'r' is not a typo and is used to prevent Python from seeing the character ```\b```.
+
+Now, at the ```self.cmdrecomp``` line, where you see ```% self.cmdjavac```, replace it with ```% self.cmdjavac116```.
+
+## mcp.py
+This file is located at mcp940/runtime/mcp.py.
+
+Find ```Creating SRGs```. Delete that line and the line below.
+
+Find ```Applying MCInjector```. Delete that line and 3 lines below. The last line deleted should have ```createclssrg``` in it.
+
+## Conclusion
+At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere.
+
+Since the official mappings were used, there should be no issues with the resulting code, provided you configured your IDE to use Java 16.
+
+Remember that the decompiled Minecraft code may not be distributed. If you wish to make mods for Minecraft that require being able to edit the base code whenever you want, I highly recommend you use Fabric. It is much less burdensome and you can easily update to a newer version when needed.
