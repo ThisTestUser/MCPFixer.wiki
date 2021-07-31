@@ -16,5 +16,7 @@ Add the natives folder to the "Native Libraries" section of 1.XX.jar. For exampl
 
 The folder name should be 1.XX-natives.
 
+If you are compiling 1.17 and above, remember to select Java 16, and to delete ```-Xincgc``` from your run configurations, as that option is no longer supported.
+
 You should be ready to go. If you get a glitched icon, head over to jars\assets\indexes and make sure 1.13.json is there. For some reason, I had 1.13.1.json there, which I renamed to 1.13.json to fix the issue.
 
