@@ -1,7 +1,7 @@
-**Note: VERSION refers to the version you want to decompile, like 1.13.**
+**Note: VERSION refers to the version you want to decompile, like 1.17.**
 
 ## Starting Up
-**This guide is for versions 1.17 and up, although versions after 1.17.1 may not work.**
+**This guide is for versions 1.17 and up, although versions after 1.17.1 may need other changes that are not addressed here.**
 
 The first thing you want to do is download mcp940.zip from MCP's servers. This will serve as a starting point for our custom fixes. Extract all files to a folder and open up mcp940/conf/version.cfg. Replace 9.40 with something else (e.g. 9.41) and set the client and server version to the version you want to decompile.
 
