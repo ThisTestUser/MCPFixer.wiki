@@ -2,6 +2,13 @@
 
 This tutorial assumes you are using Eclipse. If you aren't, you will have to figure out how to add the files on your own.
 
+There are two ways you can add libraries, automatic and manual.
+
+## Automatic
+Simply run the Fixer: ```java -jar fixer.jar -w PATH_TO_MCP_FOLDER -mode libraries```, where PATH_TO_MCP_FOLDER is your MCP folder location. If you ran decompile.bat, there shouldn't be any errors.
+
+## Manual
+
 Launch Eclipse. Find your mcp folder and use the eclipse folder inside it as the workspace location.
 
 If you only decompiled the client JAR (Warning: No support will be provided for decompiling the server JAR), you can safely delete the Server project.
@@ -15,6 +22,8 @@ Add the natives folder to the "Native Libraries" section of 1.XX.jar. For exampl
 ![](https://user-images.githubusercontent.com/15678918/60550995-dbccd480-9cf7-11e9-8c2a-0830c14d53bf.PNG)
 
 The folder name should be 1.XX-natives.
+
+## Additional Notes
 
 If you are compiling 1.17 and above, remember to select Java 16, and to delete ```-Xincgc``` from your run configurations, as that option is no longer supported.
 
