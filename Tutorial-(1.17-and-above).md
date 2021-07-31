@@ -98,7 +98,7 @@ Find ```if srg_names:``` a few lines below. Delete the entire if statement and t
 
 Right below are 2 lines that start with ```sscp =```. Delete both.
 
-The line right below should start with ```forkcmd = cmd.format(classpath=sscp,```. Replace the entire line with ```forkcmd = cmd.format(classpath=sscp, injar=in_jar, outjar=out_jar, identifier=identifier, mapfile=srg)```.
+The line right below should start with ```forkcmd = cmd.format(classpath=sscp,```. Replace the entire line with ```forkcmd = cmd.format(input=in_jar, output=out_jar, mappings=mapping[side], libraries=libpath[side])```.
 
 Delete the 4 lines under the forkcmd line you just modified.
 
