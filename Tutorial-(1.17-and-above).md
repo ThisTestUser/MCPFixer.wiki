@@ -29,7 +29,7 @@ For methods.csv and fields.csv, you will need to run Forge MDK. Download Forge M
 
 For params.csv, the mappings do not currently contain any parameter information. Create a new txt file with only "param,name,side" (without quotes) as its contents and rename to params.csv.
 
-For the patches, you will need my program (downloadable in the releases section of this repo) to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/VERSION" -o "YOUR_PATH/mcp940/conf"```. Make sure to check if the program is the latest version released before running the fixer.
+For the patches, you will need my program (downloadable in the releases section of this repo) to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/VERSION" -o "YOUR_PATH/mcp940/conf" -mode patch```. Make sure to check if the program is the latest version released before running the fixer.
 
 The following steps involve patching the code and config used to run MCP. This is necessary since the JARs used for decompiling and remapping now accept tsrgs instead of srgs. It is highly recommended to use Notepad++.
 
@@ -53,7 +53,7 @@ Delete the line starting with ```UpdateUrl```.
 
 Find ```SpecialSource```. Currently it links to specialsource.jar, so change it to vignette.jar. The latter jar replaces specialsource, and MCInjector has no replacement, as it isn't needed anymore.
 
-Find ```CmdSS```. Replace everything after the equals sign with ```%s -cp "{classpath}" -jar %s -i {injar} -o {outjar} -m {mapfile} --kill-source```.
+Find ```CmdSS```. Replace everything after the equals sign with ```%s -jar %s --jar-in {input} --jar-out {output} --mapping-format tsrg2 --mappings {mappings} --fernflower-meta --cfg {libraries} --create-inits --fix-param-annotations```.
 
 CmdSSReobf doesn't need to be modified, as reobfuscating isn't possible anyways.
 
