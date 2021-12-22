@@ -23,7 +23,7 @@ Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar,
 Go to MCPConfig/build/libraries. Copy the "ca" folder (which should only have 4 JARs inside that start with "java-objc-bridge") to mcp940/jars/libraries. You will need to create the libraries folder.
 
 ## MCP Mappings
-The next part is to get the latest MCP mappings for 1.17. GO to mcp940/conf, and delete the entire patches folder, exceptor.json, joined.exc, joined.srg, STATIC_METHODS.txt, as well as fields.csv, methods.csv, and params.csv. You should already have the tsrg and the libraries text file from earlier.
+The next part is to get the MCP mappings for your version. GO to mcp940/conf, and delete the entire patches folder, exceptor.json, joined.exc, joined.srg, STATIC_METHODS.txt, as well as fields.csv, methods.csv, and params.csv. You should already have the tsrg and the libraries text file from earlier.
 
 For the CSV files, there are two ways you can get them.
 
@@ -31,7 +31,7 @@ The first method is through Forge MDK. Download Forge MDK from https://files.min
 
 The second method is through the patcher. You will need to download the client and server obfuscation maps, which you can find at the Minecraft wiki (https://minecraft.fandom.com/wiki/Java_Edition_VERSION) by looking for the "Obfuscation Maps" section. Download them to the conf folder in MCP. Once you've done that, run ```java -jar Fixer.jar -c "YOUR_PATH/mcp940/conf" -mode csv```. This will generate all 3 CSV files, including params.csv.
 
-For the patches, you will need my program (downloadable in the releases section of this repo) to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/VERSION" -o "YOUR_PATH/mcp940/conf" -mode patch```. Make sure to check if the program is the latest version released before running the fixer.
+For the patches, you will need my program (downloadable in the releases section of this repo) to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/release/VERSION" -o "YOUR_PATH/mcp940/conf" -mode patch```. Make sure to check if the program is the latest version released before running the fixer.
 
 The following steps involve patching the code and config used to run MCP. This is necessary since the JARs used for decompiling and remapping now accept tsrgs instead of srgs. It is highly recommended to use Notepad++.
 
