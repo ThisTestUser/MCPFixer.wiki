@@ -20,7 +20,7 @@ https://maven.minecraftforge.net/net/minecraftforge/lex/vignette/0.2.0.10/vignet
 
 For 1.18 and up, vignette.jar is replaced by ForgeAutoRenamingTool.jar. You can download it with the link below, but remember to replace the version number.
 
-https://maven.minecraftforge.net/net/minecraftforge/ForgeAutoRenamingTool/0.1.17/ForgeAutoRenamingTool-all.jar
+https://maven.minecraftforge.net/net/minecraftforge/ForgeAutoRenamingTool/0.1.17/ForgeAutoRenamingTool-0.1.17-all.jar
 
 Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar, fernflower.jar, and specialsource.jar. Rename forgeflower to fernflower.jar, vignette to vignette.jar if on the 1.17 versions, and if on 1.18+, rename ForgeAutoRenamingTool to ForgeAutoRenamingTool.jar. Then drag them inside the bin bolder.
 
