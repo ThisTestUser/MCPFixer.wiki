@@ -5,20 +5,24 @@
 
 The first thing you want to do is download mcp940.zip from MCP's servers. This will serve as a starting point for our custom fixes. Extract all files to a folder and open up mcp940/conf/version.cfg. Replace 9.40 with something else (e.g. 9.41) and set the client and server version to the version you want to decompile.
 
-Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig) and run "gradlew :VERSION:makeObfToIntermediate" and "gradlew :VERSION:fernflowerLibrariesJoined" (replace VERSION with your version) using a command prompt or whatever your operating system has. This will get a txt file of the list of libraries required, as well as the .tsrg file that you will need for MCP later on. Go to MCPConfig/build/versions/VERSION/ and copy obf_to_intermediate.tsrg, as well as joined.fernflower.libs.txt to mcp940/conf.
+Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig). Then, in the main directory where build.gradle is, create a file called "gradle.properties" and paste ```MAVEN_USER=``` inside. In MCPConfig, run "gradlew :VERSION:makeObfToIntermediate" and "gradlew :VERSION:fernflowerLibrariesJoined" (replace VERSION with your version) using a command prompt or whatever your operating system has. This will get a txt file of the list of libraries required, as well as the .tsrg file that you will need for MCP later on. Go to MCPConfig/build/versions/VERSION/ and copy obf_to_intermediate.tsrg, as well as joined.fernflower.libs.txt to mcp940/conf.
 
 Next, redirect the libraries inside the text file to where MCP will eventually download the libraries. This step is **optional**, but is recommended as a sanity check to ensure that all libraries were downloaded properly. To do so, replace the directory up to MCPConfig/build/libraries to mcp940/jars/libraries. For example, if the original destination ended with MCPConfig/build/libraries/com/example/1.0/example-1.0.jar, then that string should be replaced with mcp940/jars/libraries/com/example/1.0/example-1.0.jar.
 
 One exception to the above rule is the mergetool JAR. You should keep the original path that contains MCPConfig. Also, look at any library path that contains "libraries\org\lwjgl\lwjgl". If there are duplicate versions (for 1.17-1.17.1, both 3.2.1 and 3.2.2 exist), MCP will only download the latest version (this doesn't cause any issues), so redirect the older version to the original MCPConfig destination. This ends the optional step.
 
 ## Downloading Libraries
-In order to decompile properly, you need to use the libraries that Forge uses for decompiling. Go to MCPConfig/versions/release/VERSION/config.json to find the versions of the JARs you need to download. The JARs you need are forgeflower and vignette, the latter of which will replace SpecialSource. Use the below links to download the files, ensuring that you replace the version number with your version (you MUST use the correct version).
+In order to decompile properly, you need to use the libraries that Forge uses for decompiling. Go to MCPConfig/versions/release/VERSION/config.json to find the versions of the JARs you need to download. The JARs you need are forgeflower and vignette (or ForgeAutoRenamingTool), the latter of which will replace SpecialSource. Use the below links to download the files, ensuring that you replace the version number with your version (you MUST use the correct version).
 
 https://maven.minecraftforge.net/net/minecraftforge/forgeflower/1.5.498.12/forgeflower-1.5.498.12.jar
 
 https://maven.minecraftforge.net/net/minecraftforge/lex/vignette/0.2.0.10/vignette-0.2.0.10.jar
 
-Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar, fernflower.jar, and specialsource.jar. Rename forgeflower to fernflower.jar and vignette to vignette.jar. Then drag them inside the bin bolder.
+For 1.18 and up, vignette.jar is replaced by ForgeAutoRenamingTool.jar. You can download it with the link below, but remember to replace the version number.
+
+https://maven.minecraftforge.net/net/minecraftforge/ForgeAutoRenamingTool/0.1.17/ForgeAutoRenamingTool-all.jar
+
+Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar, fernflower.jar, and specialsource.jar. Rename forgeflower to fernflower.jar, vignette to vignette.jar if on the 1.17 versions, and if on 1.18+, rename ForgeAutoRenamingTool to ForgeAutoRenamingTool.jar. Then drag them inside the bin bolder.
 
 Go to MCPConfig/build/libraries. Copy the "ca" folder (which should only have 4 JARs inside that start with "java-objc-bridge") to mcp940/jars/libraries. You will need to create the libraries folder.
 
@@ -53,7 +57,7 @@ Search for ```IgnorePkg```. Delete com from that list.
 
 Delete the line starting with ```UpdateUrl```.
 
-Find ```SpecialSource```. Currently it links to specialsource.jar, so change it to vignette.jar. The latter jar replaces specialsource, and MCInjector has no replacement, as it isn't needed anymore.
+Find ```SpecialSource```. Currently it links to specialsource.jar, so change it to vignette.jar (or ForgeAutoRenamingTool.jar for 1.18+). The latter jar replaces specialsource, and MCInjector has no replacement, as it isn't needed anymore.
 
 Find ```CmdSS```. Replace everything after the equals sign with ```%s -jar %s --jar-in {input} --jar-out {output} --mapping-format tsrg2 --mappings {mappings} --fernflower-meta --cfg {libraries} --create-inits --fix-param-annotations```.
 
@@ -132,7 +136,7 @@ Then, find ```self.cmdrecomp =```, and above it, define a new variable by adding
 
 Note that the 'r' is not a typo and is used to prevent Python from seeing the character ```\b```.
 
-Now, at the ```self.cmdrecomp``` line, where you see ```% self.cmdjavac```, replace it with ```% self.cmdjavac116```.
+Now, go back to the ```self.cmdrecomp``` line, and where you see ```% self.cmdjavac```, replace it with ```% self.cmdjavac116```.
 
 ## mcp.py
 This file is located at mcp940/runtime/mcp.py.
