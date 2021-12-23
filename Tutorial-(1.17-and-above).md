@@ -96,7 +96,7 @@ libpath = {CLIENT: self.xclientlibpath, SERVER: self.xserverlibpath}
 
 Find ```out_jar = {CLIENT: self.rgclient```. Replace the entire line with ```out_jar = {CLIENT: self.xclientout, SERVER: self.xclientout}[side]```. Normally, MCP would apply specialsource and then pass the output to MCInjector, but here we are directly passing the output to FernFlower.
 
-**Scroll down to **```if srg_names:``` a few lines below (do not use find, there are multiple results). Delete the entire if statement and the else that is after it. You should have deleted 6 lines. Then delete the 2 lines where ```identifier``` and ```srg``` are set below.
+**Scroll down to** ```if srg_names:``` a few lines below (do not use find, there are multiple results). Delete the entire if statement and the else that is after it. You should have deleted 6 lines. Then delete the 2 lines where ```identifier``` and ```srg``` are set below.
 
 Right below are 2 lines that start with ```sscp =```. Delete both.
 
