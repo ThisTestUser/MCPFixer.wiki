@@ -59,7 +59,7 @@ Find ```CmdSS```. Replace everything after the equals sign with ```%s -jar %s --
 
 CmdSSReobf doesn't need to be modified, as reobfuscating isn't possible anyways.
 
-Find ```CmdFernFlower```. Replace everything after ```-jvn=1``` with ```-isl=0 -iib=1 -log=TRACE -cfg {libraries} {input} {output}```.
+Find ```CmdFernFlower```. **Replace** (as in overwrite, so delete everything after first) everything after ```-jvn=1``` with ```-isl=0 -iib=1 -log=TRACE -cfg {libraries} {input} {output}```.
 
 Find ```CmdRecomp```. Look for 1.8, and replace with 16. This indicates that the resulting class files will require Java 16 to use.
 
