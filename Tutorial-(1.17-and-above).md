@@ -104,13 +104,13 @@ The line right below should start with ```forkcmd = cmd.format(classpath=sscp,``
 
 Delete the 4 lines under the forkcmd line you just modified.
 
-Below ```self.runcmd(forkcmd)```, delete 3 lines below.
+**Scroll down to** ```self.runcmd(forkcmd)``` (once again, do not search), and delete 3 lines below.
 
 Find ```def applyff(self, side):```. Make the following changes:
 
-Below ```pathsrclk =```, add ```libpath = {CLIENT: self.xclientlibpath, SERVER: self.xserverlibpath}```.
+Below the line ```pathsrclk =```, add ```libpath = {CLIENT: self.xclientlibpath, SERVER: self.xserverlibpath}```.
 
-Find ```forkcmd =``` a few lines below. Replace the entire line with ```forkcmd = self.cmdfernflower.format(input=ffinput[side], output=pathsrclk[side], libraries=libpath[side])```.
+**Scroll down to** ```forkcmd =``` a few lines below. Replace the entire line with ```forkcmd = self.cmdfernflower.format(input=ffinput[side], output=pathsrclk[side], libraries=libpath[side])```.
 
 Now go to ```if pkglk[side]:```. This is where package-info.class is added, but after 1.17, that was removed. Change the line to ```if False:```.
 
