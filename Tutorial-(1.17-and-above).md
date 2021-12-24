@@ -12,7 +12,7 @@ Next, redirect the libraries inside the text file to where MCP will eventually d
 One exception to the above rule is the mergetool JAR. You should keep the original path that contains MCPConfig. Also, look at any library path that contains "libraries\org\lwjgl\lwjgl". If there are duplicate versions (for example, both 3.2.1 and 3.2.2 exist), MCP will only download the latest version (this doesn't cause any issues), so redirect the older version to the original MCPConfig destination. This ends the optional step.
 
 ## Downloading Libraries
-In order to decompile properly, you need to use the libraries that Forge uses for decompiling. Go to MCPConfig/versions/release/VERSION/config.json to find the versions of the JARs you need to download. The JARs you need are forgeflower and vignette (or ForgeAutoRenamingTool), the latter of which will replace SpecialSource. Use the below links to download the files, ensuring that you replace the version number with your version (you MUST use the correct version).
+In order to decompile properly, you need to use the libraries that Forge uses for decompiling. Go to MCPConfig/versions/release/VERSION/config.json to find the versions of the JARs you need to download. The JARs you need are forgeflower and vignette (or ForgeAutoRenamingTool for 1.18 and up), the latter of which will replace SpecialSource. Use the below links to download the files, ensuring that you replace the version number with your version (you MUST use the correct version).
 
 https://maven.minecraftforge.net/net/minecraftforge/forgeflower/1.5.498.12/forgeflower-1.5.498.12.jar
 
@@ -63,7 +63,7 @@ Find ```CmdSS```. Replace everything after the equals sign with ```%s -jar %s --
 
 CmdSSReobf doesn't need to be modified, as reobfuscating isn't possible anyways.
 
-Find ```CmdFernFlower```. **Replace** (as in overwrite, so delete everything after first) everything after ```-jvn=1``` with ```-isl=0 -iib=1 -log=TRACE -cfg {libraries} {input} {output}```.
+Find ```CmdFernFlower```. **Replace** (as in overwrite, so delete everything after first) everything after ```-jvn=1``` with ```-isl=0 -iib=1 -log=TRACE -cfg {libraries} {input} {output}```. ```-jvn=1``` should still exist in the command.
 
 Find ```CmdRecomp```. Look for 1.8, and replace with 16. This indicates that the resulting class files will require Java 16 to use.
 
@@ -148,6 +148,6 @@ Find ```Applying MCInjector```. Delete that line and 3 lines below. The last lin
 ## Conclusion
 At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere.
 
-Since the official mappings were used, there should be no issues with the resulting code, provided you configured your IDE to use Java 16.
+Since the official mappings were used, there should be no issues with the resulting code, provided you configured your IDE to use the correct Java version.
 
 Remember that the decompiled Minecraft code may not be distributed. If you wish to make mods for Minecraft that require being able to edit the base code whenever you want, I highly recommend you use Fabric. It is much less burdensome and you can easily update to a newer version when needed.
