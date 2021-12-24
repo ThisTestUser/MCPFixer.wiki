@@ -31,9 +31,9 @@ First, we need to update some of the JAR files used in the process. You are remo
 The files you moved should have the same names as the files you deleted!
 
 ## Configs
-For 1.15.2 and below, download the correct mappings for your version [here](http://export.mcpbot.bspk.rs/). Extract all the files to your conf folder. fields.csv, methods.csv, and params.csv should be replaced. Note that for 1.15.2, you can use 1.15.1 mappings.
+~~For 1.15.2 and below, download the correct mappings for your version [here](http://export.mcpbot.bspk.rs/)~~. This site is now defunct, so use the method below.
 
-For 1.16 to 1.16.4, you should use the mappings you would normally use when setting up a Forge mod. Download the Forge MDK and hop into build.gradle. Look for the mapping channel and the version. Then, use the link below and replace with your date and version. Note that the version does not have to be the one you're decompiling: The link below is actually used for Forge 1.16.4.
+For the SRG to MCP mappings, should use the mappings you would normally use when setting up a Forge mod. Download the Forge MDK and hop into build.gradle. Look for the mapping channel and the version. Then, use the link below and replace with your date and version. Note that the version does not have to be the one you're decompiling: The link below is actually used for Forge 1.16.4.
 
 https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_snapshot/20201028-1.16.3/mcp_snapshot-20201028-1.16.3.zip
 
