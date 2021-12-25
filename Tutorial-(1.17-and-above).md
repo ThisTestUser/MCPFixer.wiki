@@ -144,7 +144,7 @@ Note that the 'r' is not a typo and is used to prevent Python from seeing the ch
 
 Now, go back to the ```self.cmdrecomp``` line, and where you see ```% self.cmdjavac```, replace it with ```% self.cmdjavac116```.
 
-This ends the instructions for replacing with Java 16 for 1.17. For 1.18+, Java 17 is needed, and it is also necessary to point the entire installation to Java 17. Download JDK 17 and search for ```self.cmdjavac =```, replacing that with ```self.cmdjavac = r'"YOUR_JDK_PATH\bin\javac"'```, where YOUR_JDK_PATH with the path to Java 17. Now go to self.cmdjava = and replace that with ```self.cmdjava = r'"YOUR_JDK_PATH\bin\java"'```, also setting your Java path.
+This ends the instructions for replacing with Java 16 for 1.17. For 1.18+, Java 17 is needed, and it is also necessary to point the entire installation to Java 17. Download JDK 17 and search for ```self.cmdjavac =```, replacing that with ```self.cmdjavac = r'"YOUR_JDK_PATH\bin\javac"'```, where YOUR_JDK_PATH with the path to Java 17. Now go to ```self.cmdjava =``` and replace that with ```self.cmdjava = r'"YOUR_JDK_PATH\bin\java"'```, also setting your Java path.
 
 Lastly, for 1.18+, the JAR signature needs to be removed before decompilation. Search for ```c = zip_in.read(i.filename)``` and add the following four lines below:
 
