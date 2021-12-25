@@ -51,13 +51,13 @@ XClientLibPath  = %(DirConf)s/joined.fernflower.libs.txt
 XServerLibPath  = %(DirConf)s/joined.fernflower.libs.txt
 ```
 
-Find ```jsr305/```. There should be 2 results. Add ```;%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.0.0/java-objc-bridge-1.0.0.jar``` to the end of both lines. If on 1.18+, **also** append ```;%(DirJars)s/libraries/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar``` to the end.
+Find ```jsr305/```. There should be 2 results. Add ```;%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.0.0/java-objc-bridge-1.0.0.jar``` to the end of both lines. If on 1.18+, **also** append ```;%(DirJars)s/libraries/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar``` to the end of both lines.
 
 Search for ```IgnorePkg```. Delete com from that list.
 
 Delete the line starting with ```UpdateUrl```.
 
-Find ```SpecialSource```. Currently it links to specialsource.jar, so change it to vignette.jar (or ForgeAutoRenamingTool.jar for 1.18+). The latter jar replaces SpecialSource, and MCInjector has no replacement, as it isn't needed anymore.
+Find ```SpecialSource```, below the section that starts with ```[COMMANDS]```. Currently it links to specialsource.jar, so change it to vignette.jar (or ForgeAutoRenamingTool.jar for 1.18+). MCInjector has no replacement, so it isn't necessary to change the line above.
 
 Find ```CmdSS```. For 1.17.x, replace everything after the equals sign with ```%s -jar %s --jar-in {input} --jar-out {output} --mapping-format tsrg2 --mappings {mappings} --fernflower-meta --cfg {libraries} --create-inits --fix-param-annotations```.
 
@@ -104,7 +104,7 @@ mapping = {CLIENT: self.xclientmappings, SERVER: self.xservermappings}
 libpath = {CLIENT: self.xclientlibpath, SERVER: self.xserverlibpath}
 ```
 
-Find ```out_jar = {CLIENT: self.rgclient```. Replace the entire line with ```out_jar = {CLIENT: self.xclientout, SERVER: self.xclientout}[side]```. Normally, MCP would apply specialsource and then pass the output to MCInjector, but here we are directly passing the output to FernFlower.
+Find ```out_jar = {CLIENT: self.rgclient```. Replace the entire line with ```out_jar = {CLIENT: self.xclientout, SERVER: self.xclientout}[side]```. Normally, MCP would apply SpecialSource and then pass the output to MCInjector, but here we are directly passing the output to FernFlower.
 
 **Scroll down to** ```if srg_names:``` a few lines below (do not use find, there are multiple results). Delete the entire if statement and the else that is after it. You should have deleted 6 lines. Then delete the 2 lines where ```identifier``` and ```srg``` are set below.
 
