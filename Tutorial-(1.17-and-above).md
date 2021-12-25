@@ -1,7 +1,7 @@
 **Note: VERSION refers to the version you want to decompile, like 1.17.**
 
 ## Starting Up
-**This guide is for versions 1.17 and up, although versions after 1.17.1 may need other changes that are not addressed here.**
+**This guide is for versions 1.17 and up, although versions after 1.18.1 may need other changes that are not addressed here.**
 
 The first thing you want to do is download mcp940.zip from MCP's servers. This will serve as a starting point for our custom fixes. Extract all files to a folder and open up mcp940/conf/version.cfg. Replace 9.40 with something else (e.g. 9.41) and set the client and server version to the version you want to decompile.
 
@@ -18,13 +18,13 @@ https://maven.minecraftforge.net/net/minecraftforge/forgeflower/1.5.498.12/forge
 
 https://maven.minecraftforge.net/net/minecraftforge/lex/vignette/0.2.0.10/vignette-0.2.0.10.jar
 
-For 1.18 and up, vignette.jar is replaced by ForgeAutoRenamingTool.jar. You can download it with the link below, but remember to replace the version number.
+For 1.18 and up, vignette.jar is replaced by ForgeAutoRenamingTool.jar. You can download it with the link below, but remember to replace the version number. This JAR file still replaces SpecialSource.
 
 https://maven.minecraftforge.net/net/minecraftforge/ForgeAutoRenamingTool/0.1.17/ForgeAutoRenamingTool-0.1.17-all.jar
 
 Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar, fernflower.jar, and specialsource.jar. Rename forgeflower to fernflower.jar, vignette to vignette.jar if on the 1.17 versions, and if on 1.18+, rename ForgeAutoRenamingTool to ForgeAutoRenamingTool.jar. Then drag them inside the bin bolder.
 
-Go to MCPConfig/build/libraries. Copy the "ca" folder (which should only have 4 JARs inside that start with "java-objc-bridge") to mcp940/jars/libraries. You will need to create the libraries folder.
+Go to MCPConfig/build/libraries. Copy the "ca" folder (which should only have 4 JARs inside that start with "java-objc-bridge") to mcp940/jars/libraries. You will need to create the libraries folder. If you are on 1.18+, you also need to copy the "org/jetbrains" folder inside.
 
 ## MCP Mappings
 The next part is to get the MCP mappings for your version. GO to mcp940/conf, and delete the entire patches folder, exceptor.json, joined.exc, joined.srg, STATIC_METHODS.txt, as well as fields.csv, methods.csv, and params.csv. You should already have the tsrg and the libraries text file from earlier.
@@ -51,32 +51,38 @@ XClientLibPath  = %(DirConf)s/joined.fernflower.libs.txt
 XServerLibPath  = %(DirConf)s/joined.fernflower.libs.txt
 ```
 
-Find ```jsr305/```. There should be 2 results. Add ```;%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.0.0/java-objc-bridge-1.0.0.jar``` to the end of both lines.
+Find ```jsr305/```. There should be 2 results. Add ```;%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.0.0/java-objc-bridge-1.0.0.jar``` to the end of both lines. If on 1.18+, **also** append ```;%(DirJars)s/libraries/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar``` to the end.
 
 Search for ```IgnorePkg```. Delete com from that list.
 
 Delete the line starting with ```UpdateUrl```.
 
-Find ```SpecialSource```. Currently it links to specialsource.jar, so change it to vignette.jar (or ForgeAutoRenamingTool.jar for 1.18+). The latter jar replaces specialsource, and MCInjector has no replacement, as it isn't needed anymore.
+Find ```SpecialSource```. Currently it links to specialsource.jar, so change it to vignette.jar (or ForgeAutoRenamingTool.jar for 1.18+). The latter jar replaces SpecialSource, and MCInjector has no replacement, as it isn't needed anymore.
 
-Find ```CmdSS```. Replace everything after the equals sign with ```%s -jar %s --jar-in {input} --jar-out {output} --mapping-format tsrg2 --mappings {mappings} --fernflower-meta --cfg {libraries} --create-inits --fix-param-annotations```.
+Find ```CmdSS```. For 1.17.x, replace everything after the equals sign with ```%s -jar %s --jar-in {input} --jar-out {output} --mapping-format tsrg2 --mappings {mappings} --fernflower-meta --cfg {libraries} --create-inits --fix-param-annotations```.
+
+If your version is 1.18+, replace everything after the equals sign with ```%s -jar %s --input {input} --output {output} --map {mappings} --cfg {libraries} --ann-fix --ids-fix --src-fix --record-fix```.
 
 CmdSSReobf doesn't need to be modified, as reobfuscating isn't possible anyways.
 
-Find ```CmdFernFlower```. **Replace** (as in overwrite, so delete everything after first) everything after ```-jvn=1``` with ```-isl=0 -iib=1 -log=TRACE -cfg {libraries} {input} {output}```. ```-jvn=1``` should still exist in the command.
+Find ```CmdFernFlower```. For 1.17.x, **Replace** (as in overwrite, so delete everything after first) everything after ```-jvn=1``` with ```-isl=0 -iib=1 -log=TRACE -cfg {libraries} {input} {output}```. For 1.18+, the replacement script is ```-isl=0 -iib=1 -bsm=1 -dcl=1 -log=TRACE -cfg {libraries} {input} {output}```. Remember that ```-jvn=1``` should still exist in the command.
 
-Find ```CmdRecomp```. Look for 1.8, and replace with 16. This indicates that the resulting class files will require Java 16 to use.
+Find ```CmdRecomp```. Look for 1.8, and replace with 16 (or 17 if on 1.18+). This indicates that the resulting class files will require the correct version of Java to use.
 
 Even though 1.8 also appears in CmdRecompScala, you don't need to change it, as it isn't used anyways.
 
 ## commands.py
 This file is located at mcp940/runtime/commands.py. Remember that indentations are important in Python, so do not mess them up!
 
-Find ```self.checkcommand('mcinjector', '%s --version' % self.exceptor, java=True)```. Delete this line and the if statement above.
+Find ```self.checkcommand('mcinjector', '%s --version' % self.exceptor, java=True)```. Delete this line and the if statement above. 
+
+For 1.18+, find ```self.checkcommand('specialsource', '%s --version' % self.specialsource, java=True)```, and also delete that line and the line above.
 
 Find ```self.has_srg = False```. Change False to True.
 
 Find and delete ```jarslwjgl.append(os.path.join(self.dirjars,self.mcLibraries['lwjgl_util']['filename']))```.
+
+For 1.18+, delete the line ```jarslwjgl.append(os.path.join(self.dirjars,self.mcLibraries['jinput']['filename']))```also.
 
 Find ```# HINT: We read keys relevant to exceptor```. Add the following lines below:
 
@@ -128,7 +134,7 @@ Find ```def process_rename(self, side):```. Scroll down a bit until you see ```r
 
 Scroll down a bit more until you find ```# HINT: update reobf srg```. Delete the two ```updatefile``` lines that are below the comment, which should contain ```reoblk``` and ```excmeta```, respectively.
 
-If your default installation is not Java 16, you will need it to recompile correctly. First, download JDK 16 (preferably the compressed archive), and keep in mind the location where you extracted it.
+If your default Java installation is not Java 16, you will need it to recompile correctly. Follow the below instructions for **1.17.x only**. Instructions for 1.18+ will be below. First, download JDK 16 (preferably the compressed archive), and keep in mind the location where you extracted it.
 
 Then, find ```self.cmdrecomp =```, and above it, define a new variable by adding in a line, replacing YOUR_JDK_PATH with the path to JDK 16:
 
@@ -137,6 +143,17 @@ Then, find ```self.cmdrecomp =```, and above it, define a new variable by adding
 Note that the 'r' is not a typo and is used to prevent Python from seeing the character ```\b```.
 
 Now, go back to the ```self.cmdrecomp``` line, and where you see ```% self.cmdjavac```, replace it with ```% self.cmdjavac116```.
+
+This ends the instructions for replacing with Java 16 for 1.17. For 1.18+, Java 17 is needed, and it is also necessary to point the entire installation to Java 17. Download JDK 17 and search for ```self.cmdjavac =```, replacing that with ```self.cmdjavac = r'"YOUR_JDK_PATH\bin\javac"'```, where YOUR_JDK_PATH with the path to Java 17. Now go to self.cmdjava = and replace that with ```self.cmdjava = r'"YOUR_JDK_PATH\bin\java"'```, also setting your Java path.
+
+Lastly, for 1.18+, the JAR signature needs to be removed before decompilation. Search for ```c = zip_in.read(i.filename)``` and add the following four lines below:
+
+```
+if i.filename == 'META-INF/MANIFEST.MF':
+    c = 'Manifest-Version: 1.0\nMain-Class: net.minecraft.client.Main\n\n'
+if i.filename.startswith('META-INF/MOJANGCS'):
+    continue
+```
 
 ## mcp.py
 This file is located at mcp940/runtime/mcp.py.
