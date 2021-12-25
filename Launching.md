@@ -5,7 +5,7 @@ This tutorial assumes you are using Eclipse. If you aren't, you will have to fig
 There are two ways you can add libraries, automatic and manual.
 
 ## Automatic
-Simply run the Fixer: ```java -jar fixer.jar -w PATH_TO_MCP_FOLDER -mode libraries```, where PATH_TO_MCP_FOLDER is your MCP folder location. If you ran decompile.bat, there shouldn't be any errors.
+Simply run the Fixer: ```java -jar fixer.jar -w PATH_TO_MCP_FOLDER -mode libraries```, where PATH_TO_MCP_FOLDER is your MCP folder location (make sure to check if the fixer is the latest version). If you ran decompile.bat, there shouldn't be any errors.
 
 ## Manual
 
@@ -25,7 +25,7 @@ The folder name should be 1.XX-natives.
 
 ## Additional Notes
 
-If you are compiling 1.17 and above, remember to select Java 16, and to delete ```-Xincgc``` from your run configurations, as that option is no longer supported.
+If you are compiling 1.17 and above, remember to select the right version of Java, and to delete ```-Xincgc``` from your run configurations, as that option is no longer supported.
 
-You should be ready to go. If you get a glitched icon, head over to jars\assets\indexes and make sure 1.13.json is there. For some reason, I had 1.13.1.json there, which I renamed to 1.13.json to fix the issue.
+You should be ready to go. If you get a glitched icon, head over to jars\assets\indexes and make sure you see a json file that corresponds to your version (e.g. 1.13.json).
 
