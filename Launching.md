@@ -27,5 +27,9 @@ The folder name should be 1.XX-natives.
 
 If you are compiling 1.17 and above, remember to select the right version of Java, and to delete ```-Xincgc``` from your run configurations, as that option is no longer supported.
 
+Also remember to select a version of Java in Eclipse that is equal or higher to the version of Java required. You can set this in Eclipse at ```Window -> Preferences -> Java -> Installed JREs```.
+
+Additionally, for 1.18+, the compiler must have preview features enabled. Right click on the project in Eclipse, and go to ```Properties -> Java Compiler```, then set the compliance level to 17 and tick the preview features checkbox.
+
 You should be ready to go. If you get a glitched icon, head over to jars\assets\indexes and make sure you see a json file that corresponds to your version (e.g. 1.13.json).
 
