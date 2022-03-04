@@ -167,6 +167,8 @@ Find ```Creating SRGs```. Delete that line and the line below.
 Find ```Applying MCInjector```. Delete that line and 3 lines below. The last line deleted should have ```createclssrg``` in it.
 
 ## Conclusion
+**Notice:** In 1.18.x, there may be some recompilation issues, both in the IDE and the compiler via the MCP script. I managed to to fix the IDE issue (which occurred in ScheduledTick) by commenting the broken line and then quickly uncommenting it. There is no issue in the code to be fixed.
+
 At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere.
 
 Since the official mappings were used, there should be no issues with the resulting code, provided you configured your IDE to use the correct Java version.
