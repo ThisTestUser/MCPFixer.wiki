@@ -1,7 +1,7 @@
 **Note: VERSION refers to the version you want to decompile, like 1.17.**
 
 ## Starting Up
-**This guide is for versions 1.17 and up, although versions after 1.18.1 may need other changes that are not addressed here.**
+**This guide is for versions 1.17 and up, although versions after 1.18.2 may need other changes that are not addressed here.**
 
 The first thing you want to do is download mcp940.zip from MCP's servers. This will serve as a starting point for our custom fixes. Extract all files to a folder and open up mcp940/conf/version.cfg. Replace 9.40 with something else (e.g. 9.41) and set the client and server version to the version you want to decompile.
 
@@ -29,13 +29,13 @@ Go to MCPConfig/build/libraries. Copy the "ca" folder (which should only have 4 
 ## MCP Mappings
 The next part is to get the MCP mappings for your version. GO to mcp940/conf, and delete the entire patches folder, exceptor.json, joined.exc, joined.srg, STATIC_METHODS.txt, as well as fields.csv, methods.csv, and params.csv. You should already have the tsrg and the libraries text file from earlier.
 
-For the CSV files, there are two ways you can get them.
+For the CSV files, there are two ways you can get them. The second method is recommended as it is quicker.
 
-The first method is through Forge MDK. Download Forge MDK from https://files.minecraftforge.net/net/minecraftforge/forge/ that matches your Minecraft version (any Forge version works). Once downloaded, extract and run ```gradlew setupDecompWorkspace```. This will generate the mapping files at C:/Users/USERNAME/.gradle/caches/forge_gradle/mcp_repo/net/minecraft/mapping/VERSION. Open up that zip and extract the files to the conf folder. The mappings do not currently contain any parameter information, so params.csv does not exist. Create a new txt file with only "param,name,side" (without quotes) as its contents and rename to params.csv.
+The first method (which is slow!) is through Forge MDK. Download Forge MDK from https://files.minecraftforge.net/net/minecraftforge/forge/ that matches your Minecraft version (any Forge version works). Once downloaded, extract and run ```gradlew setupDecompWorkspace```. This will generate the mapping files at C:/Users/USERNAME/.gradle/caches/forge_gradle/mcp_repo/net/minecraft/mapping/VERSION. Open up that zip and extract the files to the conf folder. The mappings do not currently contain any parameter information, so params.csv does not exist. Create a new txt file with only "param,name,side" (without quotes) as its contents and rename to params.csv.
 
-The second method is through the patcher. You will need to download the client and server obfuscation maps, which you can find at the Minecraft wiki (https://minecraft.fandom.com/wiki/Java_Edition_VERSION) by looking for the "Obfuscation Maps" section. Download them to the conf folder in MCP. Once you've done that, run ```java -jar Fixer.jar -c "YOUR_PATH/mcp940/conf" -mode csv```. This will generate all 3 CSV files, including params.csv.
+The second method is through my patcher (Fixer.jar in the releases section of this repo), which you should check if you have the latest version of. You will need to download the client and server obfuscation maps, which you can find at the Minecraft wiki (https://minecraft.fandom.com/wiki/Java_Edition_VERSION) by looking for the "Obfuscation Maps" section. Download them to the conf folder in MCP. Once you've done that, run ```java -jar fixer.jar -c "YOUR_PATH/mcp940/conf" -mode csv```. This will generate all 3 CSV files, including params.csv.
 
-For the patches, you will need my program (downloadable in the releases section of this repo) to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/release/VERSION" -o "YOUR_PATH/mcp940/conf" -mode patch```. Make sure to check if the program is the latest version released before running the fixer.
+For the patches, you will need my patcher (Fixer.jar) to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/release/VERSION" -o "YOUR_PATH/mcp940/conf" -mode patch```. Once again, you need to make sure that the patcher is the latest version available.
 
 The following steps involve patching the code and config used to run MCP. This is necessary since the JARs used for decompiling and remapping now accept tsrgs instead of srgs. It is highly recommended to use Notepad++.
 
@@ -57,17 +57,17 @@ Search for ```IgnorePkg```. Delete com from that list.
 
 Delete the line starting with ```UpdateUrl```.
 
-Find ```SpecialSource```, below the section that starts with ```[COMMANDS]```. Currently it links to specialsource.jar, so change it to vignette.jar (or ForgeAutoRenamingTool.jar for 1.18+). MCInjector has no replacement, so it isn't necessary to change the line above.
+Find ```SpecialSource```, below the section that starts with ```[COMMANDS]```. Currently it links to specialsource.jar, so change it to vignette.jar if on 1.17.x, otherwise change it to ForgeAutoRenamingTool.jar for 1.18+. MCInjector has no replacement, so it isn't necessary to change the line above.
 
-Find ```CmdSS```. For 1.17.x, replace everything after the equals sign with ```%s -jar %s --jar-in {input} --jar-out {output} --mapping-format tsrg2 --mappings {mappings} --fernflower-meta --cfg {libraries} --create-inits --fix-param-annotations```.
+Find ```CmdSS```. For **1.17.x only**, replace everything after the equals sign with ```%s -jar %s --jar-in {input} --jar-out {output} --mapping-format tsrg2 --mappings {mappings} --fernflower-meta --cfg {libraries} --create-inits --fix-param-annotations```.
 
-If your version is 1.18+, replace everything after the equals sign with ```%s -jar %s --input {input} --output {output} --map {mappings} --cfg {libraries} --ann-fix --ids-fix --src-fix --record-fix```.
+If your version is **1.18+**, replace everything after the equals sign (in CmdSS) with ```%s -jar %s --input {input} --output {output} --map {mappings} --cfg {libraries} --ann-fix --ids-fix --src-fix --record-fix```.
 
 CmdSSReobf doesn't need to be modified, as reobfuscating isn't possible anyways.
 
-Find ```CmdFernFlower```. For 1.17.x, **Replace** (as in overwrite, so delete everything after first) everything after ```-jvn=1``` with ```-isl=0 -iib=1 -log=TRACE -cfg {libraries} {input} {output}```. For 1.18+, the replacement script is ```-isl=0 -iib=1 -bsm=1 -dcl=1 -log=TRACE -cfg {libraries} {input} {output}```. Remember that ```-jvn=1``` should still exist in the command.
+Find ```CmdFernFlower```. For **1.17.x only**, **Replace** (as in overwrite, so delete everything after first) everything after ```-jvn=1``` with ```-isl=0 -iib=1 -log=TRACE -cfg {libraries} {input} {output}```. For **1.18+**, the replacement script is ```-isl=0 -iib=1 -bsm=1 -dcl=1 -log=TRACE -cfg {libraries} {input} {output}```. Remember that ```-jvn=1``` should still exist in the command.
 
-Find ```CmdRecomp```. Look for 1.8, and replace with 16 (or 17 if on 1.18+). This indicates that the resulting class files will require the correct version of Java to use.
+Find ```CmdRecomp```. Look for 1.8, and replace with 16 for 1.17.x, or 17 if on 1.18+. This indicates that the resulting class files will require the correct version of Java to use.
 
 Even though 1.8 also appears in CmdRecompScala, you don't need to change it, as it isn't used anyways.
 
@@ -122,9 +122,9 @@ Below the line ```pathsrclk =```, add ```libpath = {CLIENT: self.xclientlibpath,
 
 **Scroll down to** ```forkcmd =``` a few lines below. Replace the entire line with ```forkcmd = self.cmdfernflower.format(input=ffinput[side], output=pathsrclk[side], libraries=libpath[side])```.
 
-Now go to ```if pkglk[side]:```. This is where package-info.class is added, but after 1.17, that was removed. Change the line to ```if False:```.
+Now search for ```if pkglk[side]:```. This is where package-info.class is added, but after 1.17, that was removed. Change the line to ```if False:```.
 
-Find ```def process_rename(self, side):```. Scroll down a bit until you see ```regexps = {```. The mapping format has changed since the switch to Mojang mappings, so replace the 3 lines below with the following (make sure the indents are correct):
+Search for ```def process_rename(self, side):```. Scroll down a bit until you see ```regexps = {```. The mapping format has changed since the switch to Mojang mappings, so replace the 3 lines below with the following (make sure the indents are correct):
 
 ```
 'methods': re.compile(r'm_[0-9]+_'),
@@ -134,7 +134,9 @@ Find ```def process_rename(self, side):```. Scroll down a bit until you see ```r
 
 Scroll down a bit more until you find ```# HINT: update reobf srg```. Delete the two ```updatefile``` lines that are below the comment, which should contain ```reoblk``` and ```excmeta```, respectively.
 
-If your default Java installation is not Java 16, you will need it to recompile correctly. Follow the below instructions for **1.17.x only**. Instructions for 1.18+ will be below. First, download JDK 16 (preferably the compressed archive), and keep in mind the location where you extracted it.
+If your default Java installation is not Java 16, you will need it to recompile correctly. Follow the below instructions for **1.17.x only**. Instructions for 1.18+ will be right below.
+
+First, download JDK 16 (preferably the compressed archive), and keep in mind the location where you extracted it.
 
 Then, find ```self.cmdrecomp =```, and above it, define a new variable by adding in a line, replacing YOUR_JDK_PATH with the path to JDK 16:
 
@@ -144,9 +146,11 @@ Note that the 'r' is not a typo and is used to prevent Python from seeing the ch
 
 Now, go back to the ```self.cmdrecomp``` line, and where you see ```% self.cmdjavac```, replace it with ```% self.cmdjavac116```.
 
-This ends the instructions for replacing with Java 16 for 1.17. For 1.18+, Java 17 is needed, and it is also necessary to point the entire installation to Java 17. Download JDK 17 and search for ```self.cmdjavac =```, replacing that with ```self.cmdjavac = r'"YOUR_JDK_PATH\bin\javac"'```, where YOUR_JDK_PATH with the path to Java 17. Now go to ```self.cmdjava =``` and replace that with ```self.cmdjava = r'"YOUR_JDK_PATH\bin\java"'```, also setting your Java path.
+**This ends the instructions for replacing with Java 16 for 1.17.**
 
-Lastly, for 1.18+, the JAR signature needs to be removed before decompilation. Search for ```c = zip_in.read(i.filename)``` and add the following four lines below:
+For 1.18+, not only is Java 17 needed, the entire installation needs to be pointed to Java 17. Download JDK 17 and search for ```self.cmdjavac =```, replacing that with ```self.cmdjavac = r'"YOUR_JDK_PATH\bin\javac"'```, where YOUR_JDK_PATH with the path to Java 17. Now go to ```self.cmdjava =``` and replace that with ```self.cmdjava = r'"YOUR_JDK_PATH\bin\java"'```, also setting your Java path.
+
+Lastly, for 1.18+, the JAR signature needs to be removed before decompilation. Search for ```c = zip_in.read(i.filename)``` and add the following four lines below (the indents should match what is shown here):
 
 ```
 if i.filename == 'META-INF/MANIFEST.MF':
