@@ -1,15 +1,17 @@
 **Note: VERSION refers to the version you want to decompile, like 1.17.**
 
 ## Starting Up
-**This guide is for versions 1.17 and up, although versions after 1.18.2 may need other changes that are not addressed here.**
+**This guide is for versions 1.17 and up, although versions after 1.19 may need other changes that are not addressed here.**
 
 The first thing you want to do is download mcp940.zip from MCP's servers. This will serve as a starting point for our custom fixes. Extract all files to a folder and open up mcp940/conf/version.cfg. Replace 9.40 with something else (e.g. 9.41) and set the client and server version to the version you want to decompile.
 
 Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig). Then, in the main directory where build.gradle is, create a file called "gradle.properties" and paste ```MAVEN_USER=``` inside. In MCPConfig, run "gradlew :VERSION:makeObfToIntermediate" and "gradlew :VERSION:fernflowerLibrariesJoined" (replace VERSION with your version) using a command prompt or whatever your operating system has. This will get a txt file of the list of libraries required, as well as the .tsrg file that you will need for MCP later on. Do **not** delete MCPConfig until you've finished this entire tutorial. Go to MCPConfig/build/versions/VERSION/ and copy obf_to_intermediate.tsrg, as well as joined.fernflower.libs.txt to mcp940/conf.
 
+**If you are decompiling 1.19 and above, skip the next two paragraphs.** 1.19 and above packages native libraries in JAR files that are ignored by MCP.
+
 Next, redirect the libraries inside the text file to where MCP will eventually download the libraries. This step is **optional**, but is recommended as a sanity check to ensure that all libraries were downloaded properly. To do so, replace the directory up to MCPConfig/build/libraries to mcp940/jars/libraries. For example, if the original destination ended with MCPConfig/build/libraries/com/example/1.0/example-1.0.jar, then that string should be replaced with mcp940/jars/libraries/com/example/1.0/example-1.0.jar.
 
-One exception to the above rule is the mergetool JAR. You should keep the original path that contains MCPConfig. Also, look at any library path that contains "libraries\org\lwjgl\lwjgl". If there are duplicate versions (for example, both 3.2.1 and 3.2.2 exist), MCP will only download the latest version (this doesn't cause any issues), so redirect the older version to the original MCPConfig destination. This ends the optional step.
+One exception to the above rule is the mergetool JAR. You should keep the original path that contains MCPConfig. Also, look at any library path that contains "libraries\org\lwjgl\lwjgl". You should see that versions 3.2.1 and 3.2.2 both exist in the file. MCP will only download version 3.2.2, so redirect the older version to the original MCPConfig destination. This ends the optional step.
 
 ## Downloading Libraries
 In order to decompile properly, you need to use the libraries that Forge uses for decompiling. Go to MCPConfig/versions/release/VERSION/config.json to find the versions of the JARs you need to download. The JARs you need are forgeflower and vignette (or ForgeAutoRenamingTool for 1.18 and up), the latter of which will replace SpecialSource. Use the below links to download the files, ensuring that you replace the version number with your version (you MUST use the correct version).
@@ -24,7 +26,9 @@ https://maven.minecraftforge.net/net/minecraftforge/ForgeAutoRenamingTool/0.1.17
 
 Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar, fernflower.jar, and specialsource.jar. Rename forgeflower to fernflower.jar, vignette to vignette.jar if on the 1.17 versions, and if on 1.18+, rename ForgeAutoRenamingTool to ForgeAutoRenamingTool.jar. Then drag them inside the bin bolder.
 
-Go to MCPConfig/build/libraries. Copy the "ca" folder (which should only have 4 JARs inside that start with "java-objc-bridge") to mcp940/jars/libraries. You will need to create the libraries folder. If you are on 1.18+, you also need to copy the "org/jetbrains" folder inside.
+Go to MCPConfig/build/libraries. Copy the "ca" folder to mcp940/jars/libraries, creating the libraries foldier in mcp if it doesn't exist. In 1.18.2 and below, there should be 4 JARs inside the 1.0.0 folder that start with "java-objc-bridge". In 1.19 and above, only copy the 1.0.0 folder, which should only contain one JAR.
+
+If you are on 1.18 and above, you also need to copy the "org/jetbrains" folder in the same manner as above.
 
 ## MCP Mappings
 The next part is to get the MCP mappings for your version. GO to mcp940/conf, and delete the entire patches folder, exceptor.json, joined.exc, joined.srg, STATIC_METHODS.txt, as well as fields.csv, methods.csv, and params.csv. You should already have the tsrg and the libraries text file from earlier.
@@ -158,6 +162,8 @@ if i.filename == 'META-INF/MANIFEST.MF':
 if i.filename.startswith('META-INF/MOJANGCS'):
     continue
 ```
+
+For 1.19 and above, find `if not os.path.exists(self.dirnatives):` and comment out that line and two lines below.
 
 ## mcp.py
 This file is located at mcp940/runtime/mcp.py.
