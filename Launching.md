@@ -2,16 +2,16 @@
 
 This tutorial assumes you are using Eclipse. If you aren't, you will have to figure out how to add the files on your own. It also only provides support for decompiling the client and not the server JAR, so you should delete the Server project in Eclipse.
 
-There are two ways you can add libraries, automatic and manual. After you choose a way, read the additional notes below.
+There are two ways you can add libraries, automatic and manual. After you choose a method, read the additional notes below.
 
 ## Automatic
 Simply run the Fixer: ```java -jar fixer.jar -w PATH_TO_MCP_FOLDER -mode libraries```, where PATH_TO_MCP_FOLDER is your MCP folder location (make sure to check if the fixer is the latest version). If you ran decompile.bat, there shouldn't be any errors.
 
-In 1.19 and above, this will also automatically bring native libraries from MCPConfig into your MCP repository. These are ignored by MCP but are still needed.
+In 1.19 and above, this will also automatically bring native libraries from MCPConfig into your MCP repository. These are ignored by MCP but are still needed to launch.
 
 ## Manual
 
-If in 1.19 and above, head to config/joined.fernflower.libs.txt. You must move the libraries that contain the word "native" from MCPConfig into your MCP repository at mcp/jars/libraries. Make sure to follow the folder formatting. You should move the native libraries that correspond to your operating system to save time, but moving all native libraries is okay.
+If in 1.19 and above, head to config/joined.fernflower.libs.txt. You must move the libraries that contain the word "native" from MCPConfig into your MCP repository at mcp/jars/libraries. Try to follow the folder formatting used there. You should move the native libraries that correspond to your operating system to save time, but moving all native libraries is okay.
 
 Launch Eclipse. Find your mcp folder and use the eclipse folder inside it as the workspace location.
 
@@ -19,7 +19,7 @@ Then, remove all unresolved libraries, and then add **ALL** libraries that are i
 
 Also add the vanilla JAR in jars/versions.
 
-Add the natives folder to the "Native Libraries" section of 1.XX.jar. For example:
+For **1.18.2 and below**, add the natives folder to the "Native Libraries" section of 1.XX.jar. For example:
 
 ![](https://user-images.githubusercontent.com/15678918/60550995-dbccd480-9cf7-11e9-8c2a-0830c14d53bf.PNG)
 
