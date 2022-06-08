@@ -1,17 +1,19 @@
 **Note: This page should be viewed after the tutorial page!**
 
-This tutorial assumes you are using Eclipse. If you aren't, you will have to figure out how to add the files on your own.
+This tutorial assumes you are using Eclipse. If you aren't, you will have to figure out how to add the files on your own. It also only provides support for decompiling the client and not the server JAR, so you should delete the Server project in Eclipse.
 
-There are two ways you can add libraries, automatic and manual.
+There are two ways you can add libraries, automatic and manual. After you choose a way, read the additional notes below.
 
 ## Automatic
 Simply run the Fixer: ```java -jar fixer.jar -w PATH_TO_MCP_FOLDER -mode libraries```, where PATH_TO_MCP_FOLDER is your MCP folder location (make sure to check if the fixer is the latest version). If you ran decompile.bat, there shouldn't be any errors.
 
+In 1.19 and above, this will also automatically bring native libraries from MCPConfig into your MCP repository. These are ignored by MCP but are still needed.
+
 ## Manual
 
-Launch Eclipse. Find your mcp folder and use the eclipse folder inside it as the workspace location.
+If in 1.19 and above, head to config/joined.fernflower.libs.txt. You must move the libraries that contain the word "native" from MCPConfig into your MCP repository at mcp/jars/libraries. Make sure to follow the folder formatting. You should move the native libraries that correspond to your operating system to save time, but moving all native libraries is okay.
 
-If you only decompiled the client JAR (Warning: No support will be provided for decompiling the server JAR), you can safely delete the Server project.
+Launch Eclipse. Find your mcp folder and use the eclipse folder inside it as the workspace location.
 
 Then, remove all unresolved libraries, and then add **ALL** libraries that are in jars/libraries. This includes libraries with the word "natives" in it (if it is a JAR).
 
