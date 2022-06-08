@@ -15,7 +15,7 @@ If in 1.19 and above, head to config/joined.fernflower.libs.txt. You must move t
 
 Launch Eclipse. Find your mcp folder and use the eclipse folder inside it as the workspace location.
 
-Then, remove all unresolved libraries, and then add **ALL** libraries that are in jars/libraries. This includes libraries with the word "natives" in it (if it is a JAR).
+Then, remove all unresolved libraries, and then add **ALL** libraries that are in jars/libraries. This includes libraries with the word "native" in it (if it is a JAR).
 
 Also add the vanilla JAR in jars/versions.
 
