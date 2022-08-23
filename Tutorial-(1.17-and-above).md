@@ -1,7 +1,7 @@
 **Note: VERSION refers to the version you want to decompile, like 1.17.**
 
 ## Starting Up
-**This guide is for versions 1.17 and up, although versions after 1.19 may need other changes that are not addressed here.**
+**This guide is for versions 1.17 and up, although versions after 1.19.2 may need other changes that are not addressed here.**
 
 The first thing you want to do is download mcp940.zip from MCP's servers. This will serve as a starting point for our custom fixes. Extract all files to a folder and open up mcp940/conf/version.cfg. Replace 9.40 with something else (e.g. 9.41) and set the client and server version to the version you want to decompile.
 
@@ -26,9 +26,11 @@ https://maven.minecraftforge.net/net/minecraftforge/ForgeAutoRenamingTool/0.1.17
 
 Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar, fernflower.jar, and specialsource.jar. Rename forgeflower to fernflower.jar, vignette to vignette.jar if on the 1.17 versions, and if on 1.18+, rename ForgeAutoRenamingTool to ForgeAutoRenamingTool.jar. Then drag them inside the bin bolder.
 
-Go to MCPConfig/build/libraries. Copy the "ca" folder to mcp940/jars/libraries, creating the libraries foldier in mcp if it doesn't exist. In 1.18.2 and below, there should be 4 JARs inside the 1.0.0 folder that start with "java-objc-bridge". In 1.19 and above, only copy the 1.0.0 folder, which should only contain one JAR.
+Go to MCPConfig/build/libraries. Copy the "ca" folder to mcp940/jars/libraries, creating the libraries foldier in mcp if it doesn't exist. In 1.18.2 and below, there should be 4 JARs inside the 1.0.0 folder that start with "java-objc-bridge". In 1.19 and above, copy the 1.1.0 folder, which should only contain one JAR.
 
 If you are on 1.18 and above, you also need to copy the "org/jetbrains" folder in the same manner as above.
+
+In 1.19.1 and above, you should replace some files in mcp940/runtime/bin. Delete the two jsr305 files and copy jsr305 from ```MCPConfig\build\libraries\com\google\code\findbugs\jsr305\3.0.2```. Then, download the source version from the maven repo: ```https://search.maven.org/remotecontent?filepath=com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2-sources.jar```.
 
 ## MCP Mappings
 The next part is to get the MCP mappings for your version. GO to mcp940/conf, and delete the entire patches folder, exceptor.json, joined.exc, joined.srg, STATIC_METHODS.txt, as well as fields.csv, methods.csv, and params.csv. You should already have the tsrg and the libraries text file from earlier.
@@ -74,6 +76,8 @@ Find ```CmdFernFlower```. For **1.17.x only**, **Replace** (as in overwrite, so 
 Find ```CmdRecomp```. Look for 1.8, and replace with 16 for 1.17.x, or 17 if on 1.18+. This indicates that the resulting class files will require the correct version of Java to use.
 
 Even though 1.8 also appears in CmdRecompScala, you don't need to change it, as it isn't used anyways.
+
+If in 1.19.1 and above, search and replace 3.0.1 with 3.0.2. There should be four matches.
 
 ## commands.py
 This file is located at mcp940/runtime/commands.py. Remember that indentations are important in Python, so do not mess them up!
@@ -164,6 +168,8 @@ if i.filename.startswith('META-INF/MOJANGCS'):
 ```
 
 For 1.19 and above, find `if not os.path.exists(self.dirnatives):` and comment out that line and two lines below.
+
+If in 1.19.1 and above, search and replace 3.0.1 with 3.0.2. There should be one match.
 
 ## mcp.py
 This file is located at mcp940/runtime/mcp.py.
