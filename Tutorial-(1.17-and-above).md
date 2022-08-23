@@ -30,7 +30,7 @@ Go to MCPConfig/build/libraries. Copy the "ca" folder to mcp940/jars/libraries, 
 
 If you are on 1.18 and above, you also need to copy the "org/jetbrains" folder in the same manner as above.
 
-In 1.19.1 and above, you should replace some files in mcp940/runtime/bin. Delete the two jsr305 files and copy jsr305 from ```MCPConfig\build\libraries\com\google\code\findbugs\jsr305\3.0.2```. Then, download the source version from the maven repo: ```https://search.maven.org/remotecontent?filepath=com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2-sources.jar```.
+In 1.19.1 and above, you should replace some files in mcp940/runtime/bin. Delete the two jsr305 files and copy jsr305 from ```MCPConfig\build\libraries\com\google\code\findbugs\jsr305\3.0.2```. Then, download the source version from the maven repo: ```https://search.maven.org/remotecontent?filepath=com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2-sources.jar```. Keep the new names for the files (the ones that contain 3.0.2).
 
 ## MCP Mappings
 The next part is to get the MCP mappings for your version. GO to mcp940/conf, and delete the entire patches folder, exceptor.json, joined.exc, joined.srg, STATIC_METHODS.txt, as well as fields.csv, methods.csv, and params.csv. You should already have the tsrg and the libraries text file from earlier.
