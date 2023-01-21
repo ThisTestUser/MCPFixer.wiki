@@ -26,6 +26,8 @@ https://maven.minecraftforge.net/net/minecraftforge/ForgeAutoRenamingTool/0.1.17
 
 Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar, fernflower.jar, and specialsource.jar. Rename forgeflower to fernflower.jar, vignette to vignette.jar if on the 1.17 versions, and if on 1.18+, rename ForgeAutoRenamingTool to ForgeAutoRenamingTool.jar. Then drag them inside the bin bolder.
 
+Before trying the below steps of this section, try to use my fixer JAR to add the libraries: ```java -jar fixer.jar -v "YOUR_VERSION" --w "YOUR_PATH/mcp940" -mode download```. You should still check if the JARs were added.
+
 Go to MCPConfig/build/libraries. Copy the "ca" folder to mcp940/jars/libraries, creating the libraries foldier in mcp if it doesn't exist. In 1.18.2 and below, there should be 4 JARs inside the 1.0.0 folder that start with "java-objc-bridge". In 1.19 and above, copy the 1.1.0 folder, which should only contain one JAR.
 
 If you are on 1.18 and above, you also need to copy the "org/jetbrains" folder in the same manner as above.
