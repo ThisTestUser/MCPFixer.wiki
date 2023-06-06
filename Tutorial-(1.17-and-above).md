@@ -26,7 +26,7 @@ https://maven.minecraftforge.net/net/minecraftforge/ForgeAutoRenamingTool/0.1.17
 
 Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar, fernflower.jar, and specialsource.jar. Rename forgeflower to fernflower.jar, vignette to vignette.jar if on the 1.17 versions, and if on 1.18+, rename ForgeAutoRenamingTool to ForgeAutoRenamingTool.jar. Then drag them inside the bin bolder.
 
-Before trying the below steps of this section, try to use my fixer JAR to fetch all the Minecraft libraries from the version JSON file automatically: ```java -jar fixer.jar -v "YOUR_VERSION" -w "YOUR_PATH/mcp940" -mode download```. You should still check if the JARs were added.
+An optional but highly recommended step is to fetch all the Minecraft libraries from the version JSON file automatically: ```java -jar fixer.jar -v "YOUR_VERSION" -w "YOUR_PATH/mcp940" -mode download```. You will still need to do the rest of the steps in this section, as those libraries are not included in the version JSON file.
 
 Go to MCPConfig/build/libraries. Copy the "ca" folder to mcp940/jars/libraries, creating the libraries foldier in mcp if it doesn't exist. In 1.18.2 and below, there should be 4 JARs inside the 1.0.0 folder that start with "java-objc-bridge". In 1.19 and above, copy the 1.1.0 folder, which should only contain one JAR.
 
@@ -41,7 +41,7 @@ For the CSV files, there are two ways you can get them. The second method is rec
 
 The first method (which is slow!) is through Forge MDK. Download Forge MDK from https://files.minecraftforge.net/net/minecraftforge/forge/ that matches your Minecraft version (any Forge version works). Once downloaded, extract and run ```gradlew setupDecompWorkspace```. This will generate the mapping files at C:/Users/USERNAME/.gradle/caches/forge_gradle/mcp_repo/net/minecraft/mapping/VERSION. Open up that zip and extract the files to the conf folder. The mappings do not currently contain any parameter information, so params.csv does not exist. Create a new txt file with only "param,name,side" (without quotes) as its contents and rename to params.csv.
 
-The second method is through my patcher (Fixer.jar in the releases section of this repo), which you should check if you have the latest version of. You will need to download the client and server obfuscation maps, which you can find at the Minecraft wiki (https://minecraft.fandom.com/wiki/Java_Edition_VERSION) by looking for the "Obfuscation Maps" section. Download them to the conf folder in MCP. Once you've done that, run ```java -jar fixer.jar -c "YOUR_PATH/mcp940/conf" -mode csv```. This will generate all 3 CSV files, including params.csv.
+The second method is through my patcher (Fixer.jar in the releases section of this repo), which you should check if you have the latest version of. You will need to download the client and server obfuscation maps, which you can find at the Minecraft wiki (https://minecraft.fandom.com/wiki/Java_Edition_VERSION) by looking for the "Obfuscation Maps" section. Download them to the conf folder in MCP as client.txt and server.txt. Once you've done that, run ```java -jar fixer.jar -c "YOUR_PATH/mcp940/conf" -mode csv```. This will generate all 3 CSV files, including params.csv.
 
 For the patches, you will need my patcher (Fixer.jar) to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/release/VERSION" -o "YOUR_PATH/mcp940/conf" -mode patch```. Once again, you need to make sure that the patcher is the latest version available.
 
