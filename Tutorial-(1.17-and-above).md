@@ -28,7 +28,7 @@ Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar,
 
 An optional but highly recommended step is to fetch all the Minecraft libraries from the version JSON file automatically: ```java -jar fixer.jar -v "MINECRAFT_VERSION" -w "YOUR_PATH/mcp940" -mode download```. You will still need to do the rest of the steps in this section, as those libraries are not included in the version JSON file.
 
-Go to MCPConfig/build/libraries. Copy the "ca" folder to mcp940/jars/libraries, creating the libraries foldier in mcp if it doesn't exist. In 1.18.2 and below, there should be 4 JARs inside the 1.0.0 folder that start with "java-objc-bridge". In 1.19 and above, there should be a single JAR inside the 1.1.0 folder.
+Go to MCPConfig/build/libraries. Copy the "ca" folder to mcp940/jars/libraries, creating the libraries foldier in mcp if it doesn't exist. In 1.18.2 and below, there should be 4 JARs inside the 1.0.0 folder that start with "java-objc-bridge". In 1.19 and above, there should be a single JAR inside the 1.1 folder.
 
 If you are on 1.18 and above, you also need to copy the "org/jetbrains" folder in the same manner as above.
 
@@ -59,7 +59,7 @@ XClientLibPath  = %(DirConf)s/joined.fernflower.libs.txt
 XServerLibPath  = %(DirConf)s/joined.fernflower.libs.txt
 ```
 
-Find ```jsr305/```. There should be 2 results. Add ```;%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.0.0/java-objc-bridge-1.0.0.jar``` to the end of both lines. If on 1.18+, **also** append ```;%(DirJars)s/libraries/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar``` to the end of both lines.
+Find ```jsr305/```. There should be 2 results. Add ```;%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.0.0/java-objc-bridge-1.0.0.jar``` to the end of both lines, for 1.18.2 and under. For 1.19 and above, add version 1.1: ```;%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.1/java-objc-bridge-1.1.jar```. If on 1.18+, **also** append ```;%(DirJars)s/libraries/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar``` to the end of both lines.
 
 Search for ```IgnorePkg```. Delete com from that list.
 
