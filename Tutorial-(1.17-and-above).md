@@ -59,7 +59,7 @@ XClientLibPath  = %(DirConf)s/joined.fernflower.libs.txt
 XServerLibPath  = %(DirConf)s/joined.fernflower.libs.txt
 ```
 
-Find ```jsr305/```. There should be 2 results. Add ```;%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.0.0/java-objc-bridge-1.0.0.jar``` to the end of both lines. If on 1.18+, **also** append ```;%(DirJars)s/libraries/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar``` to the end of both lines. **Note:** Check MCPConfig/versions/release/VERSION/config.json again for the specific version of objc-bridge and annotations, as they may be different from here.
+Find ```jsr305/```. There should be 2 results. Add ```;%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.0.0/java-objc-bridge-1.0.0.jar``` to the end of both lines. If on 1.18+, **also** append ```;%(DirJars)s/libraries/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar``` to the end of both lines. **Note:** Check MCPConfig/versions/release/VERSION/config.json again for the specific version of objc-bridge and annotations, as they may be different from here. Also check the version of jsr305 and change that as well for both results.
 
 Search for ```IgnorePkg```. Delete com from that list.
 
@@ -78,8 +78,6 @@ Find ```CmdFernFlower```. For **1.17.x only**, **Replace** (as in overwrite, so 
 Find ```CmdRecomp```. Look for 1.8, and replace with 16 for 1.17.x, or 17 if on 1.18+. This indicates that the resulting class files will require the correct version of Java to use.
 
 Even though 1.8 also appears in CmdRecompScala, you don't need to change it, as it isn't used anyways.
-
-If in 1.19.1 and above, search and replace 3.0.1 with 3.0.2. There should be four matches.
 
 ## commands.py
 This file is located at mcp940/runtime/commands.py. Remember that indentations are important in Python, so do not mess them up!
