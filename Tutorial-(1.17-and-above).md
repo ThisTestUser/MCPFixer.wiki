@@ -75,7 +75,7 @@ CmdSSReobf doesn't need to be modified, as reobfuscating isn't possible anyways.
 
 Find ```CmdFernFlower```. For **1.17.x only**, **Replace** (as in overwrite, so delete everything after first) everything after ```-jvn=1``` with ```-isl=0 -iib=1 -log=TRACE -cfg {libraries} {input} {output}```. For **1.18+**, the replacement script is ```-isl=0 -iib=1 -bsm=1 -dcl=1 -log=TRACE -cfg {libraries} {input} {output}```. Remember that ```-jvn=1``` should still exist in the command.
 
-Find ```CmdRecomp```. Look for 1.8, and replace with 16 for 1.17.x, or 17 if on 1.18+. This indicates that the resulting class files will require the correct version of Java to use.
+Find ```CmdRecomp```. Look for two instances of 1.8, and replace with 16 for 1.17.x, or 17 if on 1.18+. This indicates that the resulting class files will require the correct version of Java to use.
 
 Even though 1.8 also appears in CmdRecompScala, you don't need to change it, as it isn't used anyways.
 
@@ -88,9 +88,9 @@ For 1.18+, find ```self.checkcommand('specialsource', '%s --version' % self.spec
 
 Find ```self.has_srg = False```. Change False to True.
 
-Find and delete ```jarslwjgl.append(os.path.join(self.dirjars,self.mcLibraries['lwjgl_util']['filename']))```.
+For 1.18+, delete the line ```jarslwjgl.append(os.path.join(self.dirjars,self.mcLibraries['jinput']['filename']))```.
 
-For 1.18+, delete the line ```jarslwjgl.append(os.path.join(self.dirjars,self.mcLibraries['jinput']['filename']))```also.
+Find and delete ```jarslwjgl.append(os.path.join(self.dirjars,self.mcLibraries['lwjgl_util']['filename']))```.
 
 Find ```# HINT: We read keys relevant to exceptor```. Add the following lines below:
 
