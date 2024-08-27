@@ -33,15 +33,15 @@ If you are on 1.18 and above, you also need to copy the "org/jetbrains" folder i
 In 1.19.1 and above, you should replace some files in mcp940/runtime/bin. Delete the two jsr305 files and copy jsr305 from ```MCPConfig\build\libraries\com\google\code\findbugs\jsr305\3.0.2```. Then, download the source version from the maven repo: ```https://search.maven.org/remotecontent?filepath=com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2-sources.jar```. Keep the new names for the files (the ones that contain 3.0.2).
 
 ## MCP Mappings
-The next part is to get the MCP mappings for your version. GO to mcp940/conf, and delete the entire patches folder, exceptor.json, joined.exc, joined.srg, STATIC_METHODS.txt, as well as fields.csv, methods.csv, and params.csv. You should already have the tsrg and the libraries text file from earlier.
+The next part is to get the MCP mappings for your version. Go to mcp940/conf, and delete the entire patches folder, exceptor.json, joined.exc, joined.srg, STATIC_METHODS.txt, as well as fields.csv, methods.csv, and params.csv. You should already have the tsrg and the libraries text file from earlier.
 
 For the CSV files, there are two ways you can get them. The second method is recommended as it is quicker.
 
 The first method (which is slow!) is through Forge MDK. Download Forge MDK from https://files.minecraftforge.net/net/minecraftforge/forge/ that matches your Minecraft version (any Forge version works). Once downloaded, extract and run ```gradlew setupDecompWorkspace```. This will generate the mapping files at C:/Users/USERNAME/.gradle/caches/forge_gradle/mcp_repo/net/minecraft/mapping/VERSION. Open up that zip and extract the files to the conf folder. The mappings do not currently contain any parameter information, so params.csv does not exist. Create a new txt file with only "param,name,side" (without quotes) as its contents and rename to params.csv.
 
-The second method is through my patcher (Fixer.jar in the releases section of this repo), which you should check if you have the latest version of. You will need to download the client and server obfuscation maps, which you can find at the Minecraft wiki (https://minecraft.wiki/w/Java_Edition_VERSION) by looking for the "Obfuscation Maps" section. Download them to the conf folder in MCP as client.txt and server.txt. Once you've done that, run ```java -jar fixer.jar -c "YOUR_PATH/mcp940/conf" -mode csv```. This will generate all 3 CSV files, including params.csv.
+The second method is through my patcher (Fixer.jar in the releases section of this repo), which you should get the latest version of. You will need to download the client and server obfuscation maps, which you can find at the Minecraft wiki (https://minecraft.wiki/w/Java_Edition_VERSION) by looking for the "Obfuscation Maps" section. Download them to the conf folder in MCP as client.txt and server.txt. Once you've done that, run ```java -jar fixer.jar -c "YOUR_PATH/mcp940/conf" -mode csv```. This will generate all 3 CSV files, including params.csv.
 
-For the patches, you will need my patcher (Fixer.jar) to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/release/VERSION" -o "YOUR_PATH/mcp940/conf" -mode patch```. Once again, you need to make sure that the patcher is the latest version available.
+For the patches, you will need the Fixer.jar again to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/release/VERSION" -o "YOUR_PATH/mcp940/conf" -mode patch```.
 
 The following steps involve patching the code and config used to run MCP. This is necessary since the JARs used for decompiling and remapping now accept tsrgs instead of srgs. It is highly recommended to use Notepad++.
 
