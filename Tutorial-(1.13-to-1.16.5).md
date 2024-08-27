@@ -20,7 +20,7 @@ Note that you MUST have the correct version as specified in config.json.
 For SpecialSource, you should lookup your version at maven.org, and download the shaded jar: https://repo1.maven.org/maven2/net/md-5/SpecialSource/
 
 ## JARs
-First, we need to update some of the JAR files used in the process. You are removing the JARs from mcp940/runtime/bin and adding (and renaming) them from MCPConfig/build/libraries (or the location you downloaded the JARs at). You can double check if the version is correct through config.json.
+First, we need to update some of the JAR files used in the process. You are removing the JARs from mcp940/runtime/bin and replacing (and renaming) them with the JARs you downloaded.
 
 * FernFlower - Replace with MCPConfig/build/libraries/net/minecraftforge/forgeflower
 * MCInjector - Replace with MCPConfig/build/libraries/de/oceanlabs/mcp/mcinjector
@@ -31,7 +31,7 @@ The files you moved should have the same names as the files you deleted!
 ## Configs
 ~~For 1.15.2 and below, download the correct mappings for your version [here](http://export.mcpbot.bspk.rs/)~~. This site is now defunct, so use the method below.
 
-For the SRG to MCP mappings, should use the mappings you would normally use when setting up a Forge mod. Download the Forge MDK and hop into build.gradle. Look for the mapping channel and the version. Then, use the link below and replace with your date and version. Note that the version does not have to be the one you're decompiling: The link below is actually used for Forge 1.16.4.
+For the SRG to MCP mappings, should use the mappings you would normally use when setting up a Forge mod. Download the Forge MDK and open build.gradle. Look for the mapping channel and the version. Then, use the link below and replace with your date and version. Note that the version does not have to be the one you're decompiling: The link below is actually used for Forge 1.16.4.
 
 https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_snapshot/20201028-1.16.3/mcp_snapshot-20201028-1.16.3.zip
 
@@ -168,7 +168,7 @@ and replace with
 forkcmd = self.cmdexceptordry.format(input=excinputdry[side], conf=excconf[side], acc=access[side], exc=exe[side], log=exclogdry[side])
 ```
 
-In total, you should have replaced code 4 times and deleted one line. Keep in mind your indents, as your decompile.bat will fail quickly with a compile error if you don't. To be safe, copy the indent from the previous line and then type the code out.
+In total, you should have replaced code 4 times and deleted one line. Keep in mind your indents, as your decompile.bat will fail quickly with a compile error if you don't. To be safe, use Notepad++.
 
 ## Downloading Libraries (optional)
 If you want to automatically download libraries, you may use the command ```java -jar fixer.jar -v "YOUR_VERSION" -w "YOUR_PATH/mcp940" -mode download```. This is already handled by MCP, so this step is optional.
