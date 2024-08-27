@@ -5,7 +5,7 @@ This tutorial assumes you are using Eclipse. If you aren't, you will have to fig
 There are two ways you can add libraries, automatic and manual. After you choose a method, read the additional notes below.
 
 ## Automatic
-Simply run the Fixer: ```java -jar fixer.jar -w PATH_TO_MCP_FOLDER -mode libraries```, where PATH_TO_MCP_FOLDER is your MCP folder location (make sure to check if the fixer is the latest version). If you ran decompile.bat, there shouldn't be any errors.
+Simply run the Fixer: ```java -jar fixer.jar -w PATH_TO_MCP_FOLDER -mode libraries```, where PATH_TO_MCP_FOLDER is your MCP folder location. If you ran decompile.bat, there shouldn't be any errors.
 
 In 1.19 and above, this will also automatically bring native libraries from MCPConfig into your MCP repository. These are ignored by MCP but are still needed to launch.
 
