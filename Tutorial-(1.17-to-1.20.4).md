@@ -167,7 +167,7 @@ if i.filename.startswith('META-INF/MOJANGCS'):
 
 For 1.19 and above, find `if not os.path.exists(self.dirnatives):` and delete that line and two lines below.
 
-If in 1.19.1 and above, find `setupjsr305(self)` and replace 3.0.1 with 3.0.2.
+If in 1.19.1 and above, find `setupjsr305(self)` and replace 3.0.1 with 3.0.2 a few lines below.
 
 ## mcp.py
 This file is located at mcp940/runtime/mcp.py.
