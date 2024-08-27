@@ -20,11 +20,11 @@ Note that you MUST have the correct version as specified in config.json.
 For SpecialSource, you should lookup your version at maven.org, and download the shaded jar: https://repo1.maven.org/maven2/net/md-5/SpecialSource/
 
 ## JARs
-First, we need to update some of the JAR files used in the process. You are removing the JARs from mcp940/runtime/bin and replacing (and renaming) them with the JARs you downloaded.
+First, we need to update some of the JAR files used in the process. You are removing the JARs from mcp940/runtime/bin and replacing (and renaming) them with the JARs you downloaded in the previous section.
 
-* FernFlower - Replace with MCPConfig/build/libraries/net/minecraftforge/forgeflower
-* MCInjector - Replace with MCPConfig/build/libraries/de/oceanlabs/mcp/mcinjector
-* SpecialSource - Replace with MCPConfig/build/libraries/net/md-5/SpecialSource
+* FernFlower - Replace with forgeflower
+* MCInjector - Replace with mcinjector
+* SpecialSource - Replace with SpecialSource
 
 The files you moved should have the same names as the files you deleted!
 
