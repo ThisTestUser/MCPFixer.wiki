@@ -156,7 +156,7 @@ Now, go back to the ```self.cmdrecomp``` line, and where you see ```% self.cmdja
 
 For **1.18+**, the entire installation needs to be pointed to Java 17. Download JDK 17 and search for ```self.cmdjavac =```, replacing that with ```self.cmdjavac = r'"YOUR_JDK_PATH\bin\javac"'```, where YOUR_JDK_PATH with the path to Java 17. Now go to ```self.cmdjava =``` and replace that with ```self.cmdjava = r'"YOUR_JDK_PATH\bin\java"'```, also setting your Java path.
 
-Lastly, for 1.18+, the JAR signature needs to be removed before decompilation. Search for ```c = zip_in.read(i.filename)``` and add the following four lines below (the indents should match what is shown here):
+Lastly, for 1.18+, the JAR signature needs to be removed before decompilation. Search for ```c = zip_in.read(i.filename)``` and add the following four lines below (be sure the indentation is correct):
 
 ```
 if i.filename == 'META-INF/MANIFEST.MF':
@@ -165,9 +165,9 @@ if i.filename.startswith('META-INF/MOJANGCS'):
     continue
 ```
 
-For 1.19 and above, find `if not os.path.exists(self.dirnatives):` and comment out that line and two lines below.
+For 1.19 and above, find `if not os.path.exists(self.dirnatives):` and delete that line and two lines below.
 
-If in 1.19.1 and above, search and replace 3.0.1 with 3.0.2. There should be one match.
+If in 1.19.1 and above, find `setupjsr305(self)` and replace 3.0.1 with 3.0.2.
 
 ## mcp.py
 This file is located at mcp940/runtime/mcp.py.
