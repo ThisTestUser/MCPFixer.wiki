@@ -7,7 +7,7 @@ The first thing you want to do is download mcp940.zip from MCP's servers. This w
 
 Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig/tree/0cdc6055297f0b30cf3e27e59317f229a30863a6) (you MUST use this version, not the newest) and run gradlew :VERSION:makeSRG to get the joined.srg file. For access.txt and exceptions.txt, run gradlew :VERSION:fixAccessLevels and gradlew :VERSION:makeExceptions respectively, although both files are empty as of 1.16.5.
 
-If you have not ran the ClientApplyPatches command, you will need to get the libraries manually. For the 3 required library JARs (ForgeFlower, MCInjector, and SpecialSource), you need to find config.json (same folder as joined.tsrg, at MCPConfig/versions/release/VERSION). This will give you the versions of all the libraries required (which are listed below, ignore any other libraries).
+For the 3 required library JARs (ForgeFlower, MCInjector, and SpecialSource), you need to find config.json (same folder as joined.tsrg, at MCPConfig/versions/release/VERSION). This will give you the versions of all the libraries required (which are listed below, ignore any other libraries).
 
 In order to find the JAR you need, you need to figure out the exact link. Example links for MCInjector and ForgeFlower are below (swap out the version number for your version):
 
