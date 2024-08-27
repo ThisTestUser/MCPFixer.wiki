@@ -122,7 +122,7 @@ The line right below should start with ```forkcmd = cmd.format(classpath=sscp,``
 
 Delete the 4 lines under the forkcmd line you just modified.
 
-**Scroll down to** ```self.runcmd(forkcmd)``` (once again, do not search), and delete 3 lines below.
+**Scroll down to** ```self.runcmd(forkcmd)``` (once again, do not search), and delete 3 lines below, starting from the if statement. Do not delete the runcmd line.
 
 Find ```def applyff(self, side):```. Make the following changes:
 
