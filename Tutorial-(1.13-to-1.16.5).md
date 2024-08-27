@@ -7,9 +7,9 @@ The first thing you want to do is download mcp940.zip from MCP's servers. This w
 
 Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig/tree/0cdc6055297f0b30cf3e27e59317f229a30863a6) (you MUST use this version, not the newest) and run gradlew :VERSION:makeSRG to get the joined.srg file. For access.txt and exceptions.txt, run gradlew :VERSION:fixAccessLevels and gradlew :VERSION:makeExceptions respectively, although I have yet to encounter a version where these files are not empty.
 
-For the 3 required library JARs (ForgeFlower, MCInjector, and SpecialSource), you need to find config.json (same folder as joined.tsrg, at MCPConfig/versions/release/VERSION). This will give you the versions of all the libraries required (which are listed below, ignore any other libraries).
+For the 3 required library JARs (ForgeFlower, MCInjector, and SpecialSource), you need to find config.json (same folder as joined.tsrg, at MCPConfig/versions/release/VERSION). This will give you the versions of the 3 libraries you need to download.
 
-In order to find the JAR you need, you need to figure out the exact link. Example links for MCInjector and ForgeFlower are below (swap out the version number for your version):
+The first two libraries can be found on the Forge maven website. Example links for MCInjector and ForgeFlower are below (swap out the version number for your version):
 
 https://maven.minecraftforge.net/net/minecraftforge/forgeflower/1.5.478.16/forgeflower-1.5.478.16.jar
 
@@ -20,13 +20,13 @@ Note that you MUST have the correct version as specified in config.json.
 For SpecialSource, you should lookup your version at maven.org, and download the shaded jar: https://repo1.maven.org/maven2/net/md-5/SpecialSource/
 
 ## JARs
-First, we need to update some of the JAR files used in the process. You are removing the JARs from mcp940/runtime/bin and replacing (and renaming) them with the JARs you downloaded in the previous section.
+First, we need to rename the files you have downloaded. Rename them to exactly the name shown below.
 
-* FernFlower - Replace with forgeflower
-* MCInjector - Replace with mcinjector
-* SpecialSource - Replace with SpecialSource
+* ForgeFlower - Rename to fernflower.jar
+* MCInjector - Rename to mcinjector.jar
+* SpecialSource - Rename to specialsource.jar
 
-The files you moved should have the same names as the files you deleted!
+Then, move all 3 files into mcp940/runtime/bin. The new files should replace the 3 JAR files that are already in there.
 
 ## Configs
 ~~For 1.15.2 and below, download the correct mappings for your version [here](http://export.mcpbot.bspk.rs/)~~. This site is now defunct, so use the method below.
@@ -35,7 +35,7 @@ For the SRG to MCP mappings, should use the mappings you would normally use when
 
 https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_snapshot/20201028-1.16.3/mcp_snapshot-20201028-1.16.3.zip
 
-For 1.16.5, use the link below:
+For 1.16.5, use the link below, instead of the version listed on the Forge MDK:
 
 https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_snapshot/20210309-1.16.5/mcp_snapshot-20210309-1.16.5.zip
 
