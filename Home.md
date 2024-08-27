@@ -5,3 +5,5 @@ To start off, head to the tutorial page that matches the Minecraft version you a
 If you are decompiling version 1.12.2 and below, you do not need MCPFixer.
 
 Then, head to the launching page for instructions on how to launch the client.
+
+If you are looking for an easier way to get the source code for 1.13+ (but unformatted), use this alternative instead: https://github.com/Hexeption/MCP-Reborn
