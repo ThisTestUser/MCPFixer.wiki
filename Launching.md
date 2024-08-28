@@ -1,5 +1,7 @@
 **Note: This page should be viewed after the tutorial page!**
 
+**_WARNING: If you are running any version at or below 1.18, do NOT join servers unless you know for sure the log4j exploit is patched. You can patch it by redownloading the log4j-core library from Mojang's servers. All log4j versions on Mojang's servers will be patched._**
+
 This tutorial assumes you are using Eclipse. If you aren't, you will have to figure out how to add the files on your own. It also only provides support for decompiling the client and not the server JAR, so you should delete the Server project in Eclipse.
 
 There are two ways you can add libraries, automatic and manual. After you choose a method, read the additional notes below.
@@ -27,11 +29,4 @@ The folder name should be 1.XX-natives.
 
 ## Additional Notes
 
-If you are compiling 1.17 and above, remember to select the right version of Java, and to delete ```-Xincgc``` from your run configurations, as that option is no longer supported.
-
-Also remember to select a version of Java in Eclipse that is equal or higher to the version of Java required. You can set this in Eclipse at ```Window -> Preferences -> Java -> Installed JREs```.
-
-Additionally, for 1.18+, the compiler must have preview features enabled. Right click on the project in Eclipse, and go to ```Properties -> Java Compiler```, then set the compliance level to 17 and tick the preview features checkbox.
-
-You should be ready to go. If you get a glitched icon when launching the game, head over to jars\assets\indexes and make sure you see a json file that corresponds to your version (e.g. 1.13.json).
-
+Remember to select a version of Java in Eclipse that is equal or higher to the version of Java required. You can set this in Eclipse at ```Window -> Preferences -> Java -> Installed JREs```. Also, delete ```-Xincgc``` from your run configurations, as that option is no longer supported.
