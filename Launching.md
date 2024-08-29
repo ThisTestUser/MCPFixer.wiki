@@ -2,7 +2,9 @@
 
 **_WARNING: If you are running any version at or below 1.18, do NOT join servers unless you know for sure the log4j exploit is patched. You can patch it by redownloading the log4j-core library from Mojang's servers. All log4j versions on Mojang's servers will be patched._**
 
-This tutorial assumes you are using Eclipse. If you aren't, you will have to figure out how to add the files on your own. It also only provides support for decompiling the client and not the server JAR, so you should delete the Server project in Eclipse.
+This tutorial assumes you are using Eclipse. If you aren't, you will have to figure out how to add the files on your own. 
+
+First, delete the Server project in Eclipse. No support is provided for decompiling that.
 
 There are two ways you can add libraries, automatic and manual. After you choose a method, read the additional notes below.
 
