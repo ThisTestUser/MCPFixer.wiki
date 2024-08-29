@@ -3,7 +3,7 @@
 ## Starting Up
 **This guide is for versions 1.17-1.20.4.**
 
-The first thing you want to do is download mcp940.zip from the Minecraft wiki (https://minecraft.wiki/w/Tutorials/Programs_and_editors/Mod_Coder_Pack#Downloads). This will serve as a starting point for our custom fixes. Extract all files to a folder and open up mcp940/conf/version.cfg. Replace 9.40 with something else (e.g. 9.41) and set the client and server version to the version you want to decompile.
+The first thing you want to do is to download mcp940.zip (https://minecraft.wiki/w/Tutorials/Programs_and_editors/Mod_Coder_Pack#Downloads). Extract the zip file to a folder and open up mcp940/conf/version.cfg. Replace 9.40 with something else (e.g. 9.41) and set the client and server version to the version you want to decompile. This will serve as a starting point for our custom fixes.
 
 Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig). Then, in the main directory where build.gradle is, create a file called "gradle.properties" and paste ```MAVEN_USER=``` inside. In MCPConfig, run "gradlew :VERSION:makeObfToIntermediate" and "gradlew :VERSION:fernflowerLibrariesJoined" (replace VERSION with your version) on the command line. This will get a txt file of the list of libraries required, as well as the .tsrg file that you will need for MCP later on. Do **not** delete MCPConfig until you've finished this entire tutorial, because the decompiler process will reference libraries from there. Go to MCPConfig/build/versions/VERSION/ and copy obf_to_intermediate.tsrg, as well as joined.fernflower.libs.txt to mcp940/conf.
 
