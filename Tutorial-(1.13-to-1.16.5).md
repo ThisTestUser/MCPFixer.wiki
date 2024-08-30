@@ -7,7 +7,8 @@ The first thing you want to do is to download mcp940.zip (https://minecraft.wiki
 
 Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig/tree/0cdc6055297f0b30cf3e27e59317f229a30863a6) (you MUST use this version, not the newest) and run gradlew :VERSION:makeSRG to get the joined.srg file. For access.txt and exceptions.txt, run gradlew :VERSION:fixAccessLevels and gradlew :VERSION:makeExceptions respectively, although I have yet to encounter a version where these files are not empty.
 
-For the 3 required library JARs (ForgeFlower, MCInjector, and SpecialSource), you need to find config.json (same folder as joined.tsrg, at MCPConfig/versions/release/VERSION). This will give you the versions of the 3 libraries you need to download.
+## JARs
+For the 3 required library JARs (ForgeFlower, MCInjector, and SpecialSource), you need to find config.json at MCPConfig/versions/release/VERSION. This will give you the versions of the 3 libraries you need to download.
 
 The first two libraries can be found on the Forge maven website. Example links for MCInjector and ForgeFlower are below (swap out the version number for your version):
 
@@ -19,8 +20,7 @@ Note that you MUST have the correct version as specified in config.json.
 
 For SpecialSource, you should lookup your version at maven.org, and download the shaded jar: https://repo1.maven.org/maven2/net/md-5/SpecialSource/
 
-## JARs
-First, we need to rename the files you have downloaded. Rename them to exactly the name shown below.
+Rename the 3 files you downloaded to exactly the name shown below.
 
 * ForgeFlower - Rename to fernflower.jar
 * MCInjector - Rename to mcinjector.jar
@@ -29,17 +29,17 @@ First, we need to rename the files you have downloaded. Rename them to exactly t
 Then, move all 3 files into mcp940/runtime/bin. The new files should replace the 3 JAR files that are already in there.
 
 ## Configs
-~~For 1.15.2 and below, download the correct mappings for your version [here](http://export.mcpbot.bspk.rs/)~~. This site is now defunct, so use the method below.
+For 1.15.1 and below, download the correct mappings for your version [here](https://mcpbot.unascribed.com/). Both the mcp_snapshot and mcp_stable versions should work, although some snapshots may result in compilation errors.
 
-For the SRG to MCP mappings, should use the mappings you would normally use when setting up a Forge mod. Download the Forge MDK and open build.gradle. Look for the mapping channel and the version. Then, use the link below and replace with your date and version. Note that the version does not have to be the one you're decompiling: The link below is actually used for Forge 1.16.4.
-
-https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_snapshot/20201028-1.16.3/mcp_snapshot-20201028-1.16.3.zip
-
-For 1.16.5, use the link below, instead of the version listed on the Forge MDK:
+For versions not listed on the above link except 1.16.5, download the Forge MDK and open build.gradle. Look for the mapping channel and the version. Use the link below and replace with your date and version. The Minecraft version found on the build.gradle file may be different from the Minecraft version you are decompiling, which is okay: Use the build.gradle Minecraft version instead.
 
 https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_snapshot/20210309-1.16.5/mcp_snapshot-20210309-1.16.5.zip
 
-Go to mcp940/conf. Delete patches (the entire folder), exceptor.json, joined.exc, joined.srg, and STATIC_METHODS.txt.
+For 1.16.5, use the link above.
+
+Once you've downloaded the mappings file extract the 3 CSVs to the mcp940/conf folder.
+
+Now, from the mcp940/conf folder, delete patches (the entire folder), exceptor.json, joined.exc, joined.srg, and STATIC_METHODS.txt.
 
 From MCPConfig/build/versions/VERSION/data, add access.txt and exceptions.txt.
 
