@@ -37,7 +37,7 @@ https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_snapshot/20210309-1.16.5/m
 
 For 1.16.5, use the link above.
 
-Once you've downloaded the mappings file extract the 3 CSVs to the mcp940/conf folder.
+Once you've downloaded the mappings file, extract the 3 CSVs to the mcp940/conf folder. This should replace the 3 CSVs that already exist in the folder. 
 
 Now, from the mcp940/conf folder, delete patches (the entire folder), exceptor.json, joined.exc, joined.srg, and STATIC_METHODS.txt.
 
