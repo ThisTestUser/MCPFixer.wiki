@@ -1,6 +1,6 @@
 **Note: This page should be viewed after the tutorial page!**
 
-**_WARNING: If you are running any version at or below 1.18, do NOT join servers unless you know for sure the log4j exploit is patched. You can patch it by redownloading the log4j-core library from Mojang's servers. All log4j versions on Mojang's servers will be patched._**
+**_WARNING: If you are running any version at or below 1.18, do NOT join servers unless you know for sure the log4j exploit is patched. ENSURE that the com.mojang.patchy library linked contains an org folder that leads to JndiLookup.class!_**
 
 This tutorial assumes you are using Eclipse. If you aren't, you will have to figure out how to add the files on your own. 
 
