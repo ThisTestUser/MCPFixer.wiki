@@ -18,7 +18,7 @@ https://maven.minecraftforge.net/de/oceanlabs/mcp/mcinjector/3.8.0/mcinjector-3.
 
 Note that you MUST have the correct version as specified in config.json.
 
-For SpecialSource, you should lookup your version at maven.org, and download the shaded jar: https://repo1.maven.org/maven2/net/md-5/SpecialSource/
+For SpecialSource, you should lookup your version at maven.org, and download the **shaded** jar: https://repo1.maven.org/maven2/net/md-5/SpecialSource/
 
 Rename the 3 files you downloaded to exactly the name shown below.
 
