@@ -47,7 +47,6 @@ Now, from the mcp940/conf folder, delete patches (the entire folder), exceptor.j
 From MCPConfig/build/versions/VERSION/data, add access.txt and exceptions.txt.
 
 From MCPConfig/build/versions/VERSION/data, add joined.srg. Be sure to add back the following to the file:
-
 ```
 PK: . net/minecraft/src
 PK: net net
@@ -59,7 +58,6 @@ PK: net/minecraft/server net/minecraft/server
 ```
 
 Additionally, if you are doing 1.14+, you should add these too:
-
 ```
 PK: com com
 PK: com/mojang com/mojang
@@ -75,19 +73,16 @@ Then, go to mcp.cfg.
 Delete the line starting with "UpdateUrl", as MCP won't be receiving updates anymore.
 
 Check for this part:
-
 ```
 XClientJson     = %(DirConf)s/exceptor.json
 XServerJson     = %(DirConf)s/exceptor.json
 XClientCfg      = %(DirConf)s/joined.exc
 XServerCfg      = %(DirConf)s/joined.exc
 ```
-
 and replace with this:
-
 ```
-XClientAccess     = %(DirConf)s/access.txt
-XServerAccess     = %(DirConf)s/access.txt
+XClientAccess   = %(DirConf)s/access.txt
+XServerAccess   = %(DirConf)s/access.txt
 XClientExe      = %(DirConf)s/exceptions.txt
 XServerExe      = %(DirConf)s/exceptions.txt
 XClientCfg      = %(DirConf)s/constructors.txt
@@ -95,19 +90,16 @@ XServerCfg      = %(DirConf)s/constructors.txt
 ```
 
 Now, find this:
-
 ```
 CmdExceptor   = %s -jar %s --jarIn {input} --jarOut {output} --mapIn {conf} --log {log} --generateParams --lvt=LVT
 CmdExceptorDry = %s -jar %s --jarIn {input} --mapIn {conf} --log {log} --lvt=LVT
 ```
-
 and replace with:
-
 ```
 CmdExceptor   = %s -jar %s --in {input} --out {output} --ctr {conf} --acc {acc} --exc {exc} --log {log} --lvt=LVT
 CmdExceptorDry = %s -jar %s --in {input} --ctr {conf} --acc {acc} --exc {exc} --log {log} --lvt=LVT
 ```
-For 1.14 and up, search for IgnorePkg, and delete com from the list.
+Find the line that starts with ```IgnorePkg```. Add ```,joptsimple``` to the end of that line. This is only to deal with an extra library in the server JAR.
 
 For 1.15.2 and up, add "-isl=0" after "-jvn=1" at the line beginning with "CmdFernflower".
 
@@ -119,7 +111,6 @@ Head over to mcp940/runtime, and open up commands.py.
 Find the line ```jarslwjgl.append(os.path.join(self.dirjars,self.mcLibraries['lwjgl_util']['filename']))``` and delete it.
 
 Find
-
 ```
 self.xclientjson = os.path.normpath(config.get('EXCEPTOR', 'XClientJson'))
 self.xserverjson = os.path.normpath(config.get('EXCEPTOR', 'XServerJson'))
@@ -135,13 +126,10 @@ self.xserverexe = os.path.normpath(config.get('EXCEPTOR', 'XServerExe'))
 ```
 
 Find
-
 ```
 json = {CLIENT: self.xclientjson, SERVER: self.xserverjson}
 ```
-
 and replace with
-
 ```
 access = {CLIENT: self.xclientaccess, SERVER: self.xserveraccess}
 exe = {CLIENT: self.xclientexe, SERVER: self.xserverexe}
@@ -152,9 +140,7 @@ Find (warning: actual code is split into two lines)
 forkcmd = self.cmdexceptor.format(input=excinput[side], output=excoutput[side], conf=excconf[side],
  log=exclog[side], json=json[side])
 ```
-
 and replace with
-
 ```
 forkcmd = self.cmdexceptor.format(input=excinput[side], output=excoutput[side], conf=excconf[side], acc=access[side], 
 exc=exe[side], log=exclog[side])
@@ -164,14 +150,22 @@ Find
 ```
 forkcmd = self.cmdexceptordry.format(input=excinputdry[side], conf=excconf[side], log=exclogdry[side], json=json[side])
 ```
-
 and replace with
-
 ```
 forkcmd = self.cmdexceptordry.format(input=excinputdry[side], conf=excconf[side], acc=access[side], exc=exe[side], log=exclogdry[side])
 ```
 
-In total, you should have replaced code 4 times and deleted one line. Keep in mind your indents, as your decompile.bat will fail quickly with a compile error if you don't. To be safe, use Notepad++.
+Find
+```
+if i.filename.startswith(p):
+```
+and replace with
+```
+if i.filename.startswith(p) and side == SERVER:
+```
+This prevents IgnorePkg from triggering in the client JAR, as every single class file is considered source.
+
+In total, you should have replaced code 5 times and deleted one line. Keep in mind your indents, as your decompile.bat will fail quickly with a compile error if you don't. To be safe, use Notepad++.
 
 ## Conclusion
 At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere.
