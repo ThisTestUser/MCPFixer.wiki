@@ -28,6 +28,9 @@ Rename the 3 files you downloaded to exactly the name shown below.
 
 Then, move all 3 files into mcp940/runtime/bin. The new files should replace the 3 JAR files that are already in there.
 
+## Downloading Libraries
+To download libraries, use the command ```java -jar fixer.jar -v "VERSION" -w "YOUR_PATH/mcp940" -mode download```. Set your Minecraft version with -v and MCP path in -w. This will eliminate the need for MCP to copy libraries.
+
 ## Configs
 For 1.15.1 and below, download the correct mappings for your version [here](https://mcpbot.unascribed.com/). Both the mcp_snapshot and mcp_stable versions should work, although some snapshots may result in compilation errors.
 
@@ -169,9 +172,6 @@ forkcmd = self.cmdexceptordry.format(input=excinputdry[side], conf=excconf[side]
 ```
 
 In total, you should have replaced code 4 times and deleted one line. Keep in mind your indents, as your decompile.bat will fail quickly with a compile error if you don't. To be safe, use Notepad++.
-
-## Downloading Libraries (optional)
-If you want to automatically download libraries, you may use the command ```java -jar fixer.jar -v "MINECRAFT_VERSION" -w "YOUR_PATH/mcp940" -mode download```. This is already handled by MCP, so this step is optional.
 
 ## Conclusion
 At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere.
