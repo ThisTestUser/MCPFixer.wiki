@@ -28,4 +28,6 @@ In Eclipse, remove the old Minecraft server JAR from the libraries and add the c
 For 1.17.1 and above, head to MCPConfig/versions/release/YOUR_VERSION/config.json. Look at the libraries listed, and add them to the classpath except for the mergetool library.
 
 ## Additional Notes
+If you downloaded the libraries using my fixer JAR, the assets will not be copied. Instead of copying the entire folder, you can create a directory junction that points to the original assets folder instead.
+
 Remember to select a version of Java in Eclipse that is equal or higher to the version of Java required. You can set this in Eclipse at ```Window -> Preferences -> Java -> Installed JREs```. Also, delete ```-Xincgc``` from your run configurations, as that option is no longer supported.
