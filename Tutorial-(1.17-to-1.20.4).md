@@ -26,7 +26,7 @@ Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar,
 
 Now, fetch all the Minecraft libraries from the version JSON file automatically with the fixer tool: ```java -jar fixer.jar -v "MINECRAFT_VERSION" -w "YOUR_PATH/mcp940" -mode download```. This step is recommended for 1.17.x and 1.18.x, and required for 1.19 and up, because you need to download native libraries for multiple architectures. You will still need to do the rest of the steps in this section, as those libraries are not included in the version JSON file.
 
-Go to MCPConfig/build/libraries. Copy the "ca" folder to mcp940/jars/libraries, creating the libraries foldier in mcp if it doesn't exist. In 1.18.2 and below, there should be 4 JARs inside the 1.0.0 folder that start with "java-objc-bridge". In 1.19 and above, there should be a single JAR inside the 1.1 folder.
+Go to MCPConfig/build/libraries. If not on 1.17, copy the "ca" folder to mcp940/jars/libraries, creating the libraries foldier in mcp if it doesn't exist. In 1.18.2 and below, there should be 4 JARs inside the 1.0.0 folder that start with "java-objc-bridge". In 1.19 and above, there should be a single JAR inside the 1.1 folder.
 
 If you are on 1.18 and above, you also need to copy the "org/jetbrains" folder in the same manner as above.
 
@@ -57,7 +57,7 @@ XClientLibPath  = %(DirConf)s/joined.fernflower.libs.txt
 XServerLibPath  = %(DirConf)s/joined.fernflower.libs.txt
 ```
 
-Find ```jsr305/```. There should be 2 results. Add ```;%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.0.0/java-objc-bridge-1.0.0.jar``` to the end of both lines. If on 1.18+, **also** append ```;%(DirJars)s/libraries/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar``` to the end of both lines. Now, check MCPConfig/versions/release/VERSION/config.json for the specific version of java-objc-bridge and annotations, and replace the version strings if they are different from what is on here. Also check the version of jsr305 and modify the version as needed.
+Find ```jsr305/```. There should be 2 results. If not on 1.17, add ```;%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.0.0/java-objc-bridge-1.0.0.jar``` to the end of both lines. If on 1.18+, **also** append ```;%(DirJars)s/libraries/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar``` to the end of both lines. Now, check MCPConfig/versions/release/VERSION/config.json for the specific version of java-objc-bridge and annotations, and replace the version strings if they are different from what is on here. Also check the version of jsr305 and modify the version as needed.
 
 Search for ```IgnorePkg```. Delete com from that list.
 
