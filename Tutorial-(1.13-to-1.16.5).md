@@ -29,7 +29,7 @@ Rename the 3 files you downloaded to exactly the name shown below.
 Then, move all 3 files into mcp940/runtime/bin. The new files should replace the 3 JAR files that are already in there.
 
 ## Downloading Libraries
-To download libraries, use the command ```java -jar fixer.jar -v "VERSION" -w "YOUR_PATH/mcp940" -mode download```. Set your Minecraft version with -v and MCP path in -w. This will eliminate the need for MCP to copy libraries.
+To download libraries, run this command with my fixer tool: ```java -jar fixer.jar -v "MINECRAFT_VERSION" -w "YOUR_PATH/mcp940" -mode download```. This will eliminate the need for MCP to copy libraries.
 
 ## Configs
 For 1.15.1 and below, download the correct mappings for your version [here](https://mcpbot.unascribed.com/). Both the mcp_snapshot and mcp_stable versions should work, although some snapshots may result in compilation errors.
@@ -68,7 +68,7 @@ PK: com/mojang/blaze3d/platform com/mojang/blaze3d/platform
 ```
 From MCPConfig/versions/release/VERSION, add constructors.txt.
 
-For the patches, you will need my fixer tool to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/VERSION" -o "YOUR_PATH/mcp940/conf" -mode patch```.
+For the patches, you will need my fixer tool to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/release/VERSION" -o "YOUR_PATH/mcp940/conf" -mode patch```.
 
 Then, go to mcp.cfg.
 
