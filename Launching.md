@@ -2,9 +2,9 @@
 
 **_WARNING: If you are running any version at or below 1.18, do NOT join servers unless you know for sure the log4j exploit is patched. ENSURE that the com.mojang.patchy library contains an org folder that leads to JndiLookup.class!_**
 
-In order to launch from the Eclipse IDE, you need to ensure that the libraries are linked to the project in the classpath. The workspace to be selected at the startup screen is at mcp940/eclipse. After launching, you'll see two projects, Client and Server. Delete the Server project as no support is provided for launching that.
+In order to launch from the Eclipse IDE, you need to ensure that the libraries are linked to the project in the classpath. The workspace to be selected at the startup screen is at mcp940/eclipse. After launching, you'll see two projects, Client and Server. Instructions on setting up the server project can be found below the client setup instructions.
 
-There are two ways you can add libraries, automatic and manual. After choosing a method and completing the steps, read the additional notes below.
+For the client, there are two ways you can add libraries, automatic and manual. Choose a method to follow below.
 
 ## Automatic
 Simply run the Fixer: ```java -jar fixer.jar -w PATH_TO_MCP_FOLDER -mode libraries```, where PATH_TO_MCP_FOLDER is your MCP folder location. If you ran decompile.bat, there shouldn't be any errors.
@@ -19,6 +19,13 @@ For **1.18.2 and below**, add the natives folder to the "Native Libraries" secti
 ![](https://user-images.githubusercontent.com/15678918/60550995-dbccd480-9cf7-11e9-8c2a-0830c14d53bf.PNG)
 
 The folder name should be 1.XX-natives.
+
+Then change the Java version as to what is required for running that version of Minecraft. You should be able to find this on the wiki.
+
+## Server Setup
+In Eclipse, remove the old Minecraft server JAR from the libraries and add the current server JAR (minecraft_server.1.XX.jar). Then, modify the Java version to what is required, which will be the same as the client Java version.
+
+For 1.17.1 and above, head to MCPConfig/versions/release/YOUR_VERSION/config.json. Look at the libraries listed, and add them to the classpath except for the mergetool library.
 
 ## Additional Notes
 Remember to select a version of Java in Eclipse that is equal or higher to the version of Java required. You can set this in Eclipse at ```Window -> Preferences -> Java -> Installed JREs```. Also, delete ```-Xincgc``` from your run configurations, as that option is no longer supported.
