@@ -165,7 +165,17 @@ if i.filename.startswith(p) and side == SERVER:
 ```
 This prevents IgnorePkg from triggering in the client JAR, as every single class file is considered source.
 
-In total, you should have replaced code 5 times and deleted one line. Keep in mind your indents, as your decompile.bat will fail quickly with a compile error if you don't. To be safe, use Notepad++.
+Find (**2** matches, replace **both**)
+```
+ignore_dirs = [os.path.normpath(p) for p in self.ignorepkg]
+```
+and replace with
+```
+ignore_dirs = []
+```
+The classes are already filtered at this point, so we prevent it from being filtered again. This fix also prevents IgnorePkg from applying to the client JAR when copying files.
+
+In total, you should have replaced code 7 times and deleted one line. Keep in mind your indents, as your decompile.bat will fail quickly with a compile error if you don't. To be safe, use Notepad++.
 
 ## Conclusion
 At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere.
