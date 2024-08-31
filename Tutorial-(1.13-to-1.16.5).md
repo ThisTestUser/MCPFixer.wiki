@@ -5,7 +5,7 @@
 
 The first thing you want to do is to download mcp940.zip (https://minecraft.wiki/w/Tutorials/Programs_and_editors/Mod_Coder_Pack#Downloads). Extract the zip file to a folder and open up mcp940/conf/version.cfg. Replace 9.40 with something else (e.g. 9.41) and set the client and server version to the version you want to decompile. This will serve as a starting point for our custom fixes.
 
-Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig/tree/0cdc6055297f0b30cf3e27e59317f229a30863a6) (you MUST use this version, not the newest) and run gradlew :VERSION:makeSRG to get the joined.srg file. For access.txt and exceptions.txt, run gradlew :VERSION:fixAccessLevels and gradlew :VERSION:makeExceptions respectively, although I have yet to encounter a version where these files are not empty.
+Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig/tree/0cdc6055297f0b30cf3e27e59317f229a30863a6) (you MUST use this version, not the newest) and run gradlew :VERSION:makeSRG to get the joined.srg file. For access.txt and exceptions.txt, run gradlew :VERSION:fixAccessLevels and gradlew :VERSION:makeExceptions respectively, although access.txt is only non-empty for 1.13-1.13.2 and exceptions.txt is always empty.
 
 ## JARs
 For the 3 required library JARs (ForgeFlower, MCInjector, and SpecialSource), you need to find config.json at MCPConfig/versions/release/VERSION. This will give you the versions of the 3 libraries you need to download.
@@ -29,7 +29,7 @@ Rename the 3 files you downloaded to exactly the name shown below.
 Then, move all 3 files into mcp940/runtime/bin. The new files should replace the 3 JAR files that are already in there.
 
 ## Downloading Libraries
-To download libraries, run this command with my fixer tool: ```java -jar fixer.jar -v "MINECRAFT_VERSION" -w "YOUR_PATH/mcp940" -mode download```. This will eliminate the need for MCP to copy libraries.
+To download libraries, run this command with my fixer tool: ```java -jar fixer.jar -v "MINECRAFT_VERSION" -w "YOUR_PATH/mcp940" -mode download```. This will eliminate the need for MCP to copy libraries. Note that the server JAR will also be downloaded to mcp940/jars and be decompiled by MCP. If you don't want that, rename or delete the server JAR.
 
 ## Configs
 For 1.15.1 and below, download the correct mappings for your version [here](https://mcpbot.unascribed.com/). Both the mcp_snapshot and mcp_stable versions should work, although some snapshots may result in compilation errors.
