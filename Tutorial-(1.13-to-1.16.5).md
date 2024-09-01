@@ -30,6 +30,8 @@ Rename the 3 files you downloaded to exactly the name shown below.
 
 Then, move all 3 files into mcp940/runtime/bin. The new files should replace the 3 JAR files that are already in there.
 
+For 1.16 and up, find the resources folder of this repository and download ```MCInjectorImpl.class```. Go to ```de/oceanlabs/mcp/mcinjector``` inside mcinjector.jar and replace the ```MCInjectorImpl.class``` that exists inside. This will prevent MCInjector from processing a library file that causes it to crash.
+
 ## Downloading Libraries
 To download libraries, run this command with my fixer tool: ```java -jar fixer.jar -v "MINECRAFT_VERSION" -w "YOUR_PATH/mcp940" -mode download```. This will eliminate the need for MCP to copy libraries. Note that the server JAR will also be downloaded to mcp940/jars and be decompiled by MCP. If you don't want that, rename or delete the server JAR.
 
@@ -181,7 +183,5 @@ In total, you should have replaced code 7 times and deleted one line. Keep in mi
 
 ## Conclusion
 At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere.
-
-Note: If you encounter errors while recompiling and you do not see any "patch apply failed" errors, try to fix them manually, but this issue shouldn't happen, as the mappings you are using are verified and used in Forge.
 
 Remember that the decompiled Minecraft code may not be distributed. If you wish to make mods for Minecraft that require being able to edit the base code whenever you want, I highly recommend you use Fabric. It is much less burdensome and you can easily update to a newer version when needed.
