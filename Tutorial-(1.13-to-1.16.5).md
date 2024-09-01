@@ -173,7 +173,7 @@ and replace with
 ```
 ignore_dirs = []
 ```
-The classes are already filtered at this point, so we prevent it from being filtered again. This fix also prevents IgnorePkg from applying to the client JAR when copying files.
+The above fix prevents IgnorePkg from applying to the client JAR when copying files. This is essential as 1.14 and above includes source files that start with ```com```.
 
 In total, you should have replaced code 7 times and deleted one line. Keep in mind your indents, as your decompile.bat will fail quickly with a compile error if you don't. To be safe, use Notepad++.
 
