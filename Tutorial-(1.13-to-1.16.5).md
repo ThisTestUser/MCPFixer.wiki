@@ -16,9 +16,11 @@ https://maven.minecraftforge.net/net/minecraftforge/forgeflower/1.5.478.16/forge
 
 https://maven.minecraftforge.net/de/oceanlabs/mcp/mcinjector/3.8.0/mcinjector-3.8.0-fatjar.jar
 
-Note that you MUST have the correct version as specified in config.json.
+For the SpecialSource library, use the link below (again, swap out the version number):
 
-For SpecialSource, you should lookup your version at maven.org, and download the **shaded** jar: https://repo1.maven.org/maven2/net/md-5/SpecialSource/
+https://repo1.maven.org/maven2/net/md-5/SpecialSource/1.8.3/SpecialSource-1.8.3-shaded.jar
+
+Note that you MUST have the correct versions for all 3 libraries as specified in config.json.
 
 Rename the 3 files you downloaded to exactly the name shown below.
 
