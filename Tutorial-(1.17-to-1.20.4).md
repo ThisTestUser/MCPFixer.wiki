@@ -155,6 +155,9 @@ Find ```Creating SRGs```. Delete that line and the line below.
 
 Find ```Applying MCInjector```. Delete that line and 3 lines below. The last line deleted should have ```createclssrg``` in it.
 
+# decompile.py
+Find ```commands.setupjsr305()``` and delete it. Moving extra libraries is already handled by the fixer tool.
+
 ## Conclusion
 **Notice:** In 1.18.x, there may be some recompilation issues, both in the IDE and the compiler via the MCP script. I managed to to fix the IDE issue (which occurred in ScheduledTick) by commenting the broken line and then quickly uncommenting it. There is no issue in the code to be fixed.
 
