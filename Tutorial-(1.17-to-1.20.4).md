@@ -7,39 +7,26 @@ The first thing you want to do is to download mcp940.zip (https://minecraft.wiki
 
 Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig). Then, in the main directory where build.gradle is, create a file called "gradle.properties" and paste ```MAVEN_USER=``` inside. In MCPConfig, run "gradlew :VERSION:makeObfToIntermediate" and "gradlew :VERSION:fernflowerLibrariesJoined" (replace VERSION with your version) on the command line. This will get a txt file of the list of libraries required, as well as the .tsrg file that you will need for MCP later on. Do **not** delete MCPConfig until you've finished this entire tutorial, because the decompiler process will reference libraries from there. Go to MCPConfig/build/versions/VERSION/ and copy obf_to_intermediate.tsrg, as well as joined.fernflower.libs.txt to mcp940/conf.
 
-Next, redirect the libraries inside the text file to where MCP will eventually download the libraries. This step is **optional**, but it does serve as a sanity check to ensure that all libraries were downloaded properly. To do so, replace the directory up to MCPConfig/build/libraries to mcp940/jars/libraries. For example, if the original destination ended with MCPConfig/build/libraries/com/example/1.0/example-1.0.jar, then that string should be replaced with mcp940/jars/libraries/com/example/1.0/example-1.0.jar.
-
-One exception to the above rule is the mergetool JAR. You should keep the original path that contains MCPConfig. If you are dealing with versions 1.17.x and 1.18.x, look for library paths that contain "libraries\org\lwjgl\lwjgl". You will see that library versions 3.2.1 and 3.2.2 both exist in the file. MCP will only download version 3.2.2, so keep the original MCPConfig path for 3.2.1. This ends the optional step.
-
-## Downloading Libraries
-In order to decompile properly, you need to use the libraries that Forge uses for decompiling. Go to MCPConfig/versions/release/VERSION/config.json to find the versions of the JARs you need to download. The JARs you need are forgeflower and vignette (or ForgeAutoRenamingTool for 1.18 and up), the latter of which will replace SpecialSource. Use the below links to download the files, ensuring that you replace the version number with your version (you MUST use the correct version).
+## Runtime JARs
+In order to decompile properly, you'll need to update the JARs used to process the class files. Go to MCPConfig/versions/release/VERSION/config.json to find the versions of the JARs you need to download. The JARs you need are ForgeFlower and vignette (or ForgeAutoRenamingTool for 1.18 and up), the latter of which will replace SpecialSource. Use the below links to download the files, ensuring that you replace the version number with your version (you MUST use the correct version).
 
 https://maven.minecraftforge.net/net/minecraftforge/forgeflower/1.5.498.12/forgeflower-1.5.498.12.jar
 
 https://maven.minecraftforge.net/net/minecraftforge/lex/vignette/0.2.0.10/vignette-0.2.0.10.jar
 
-For 1.18 and up, vignette.jar is replaced by ForgeAutoRenamingTool.jar. You can download it with the link below, but remember to replace the version number. This JAR file still replaces SpecialSource.
+For 1.18 and up, vignette.jar is replaced by ForgeAutoRenamingTool. Copy the below link, replace the version number with your version, and download the JAR. This JAR file still replaces SpecialSource.
 
 https://maven.minecraftforge.net/net/minecraftforge/ForgeAutoRenamingTool/0.1.17/ForgeAutoRenamingTool-0.1.17-all.jar
 
-Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar, fernflower.jar, and specialsource.jar. Rename forgeflower to fernflower.jar, vignette to vignette.jar if on the 1.17 versions, and if on 1.18+, rename ForgeAutoRenamingTool to ForgeAutoRenamingTool.jar. Then drag them inside the bin bolder.
+Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar, fernflower.jar, and specialsource.jar. Rename the ForgeFlower JAR to fernflower.jar, vignette to vignette.jar if on the 1.17 versions, and if on 1.18+, rename ForgeAutoRenamingTool to ForgeAutoRenamingTool.jar. Then drag them inside the bin bolder.
 
-Now, fetch all the Minecraft libraries from the version JSON file automatically with the fixer tool: ```java -jar fixer.jar -v "MINECRAFT_VERSION" -w "YOUR_PATH/mcp940" -mode download```. This step is recommended for 1.17.x and 1.18.x, and required for 1.19 and up, because you need to download native libraries for multiple architectures. You will still need to do the rest of the steps in this section, as those libraries are not included in the version JSON file.
+## Downloading Libraries
+To download libraries, run this command with my fixer tool: ```java -jar fixer.jar -v "MINECRAFT_VERSION" -w "YOUR_PATH/mcp940" -mode download```. This will eliminate the need for MCP to copy libraries. Note that the server JAR will also be downloaded to mcp940/jars and be decompiled by MCP. If you don't want that, rename or delete the server JAR.
 
-Go to MCPConfig/build/libraries. If not on 1.17, copy the "ca" folder to mcp940/jars/libraries, creating the libraries foldier in mcp if it doesn't exist. In 1.18.2 and below, there should be 4 JARs inside the 1.0.0 folder that start with "java-objc-bridge". In 1.19 and above, there should be a single JAR inside the 1.1 folder.
-
-If you are on 1.18 and above, you also need to copy the "org/jetbrains" folder in the same manner as above.
-
-In 1.19.1 and above, you should replace some files in mcp940/runtime/bin. Delete the two jsr305 files and copy jsr305 from ```MCPConfig\build\libraries\com\google\code\findbugs\jsr305\3.0.2```. Then, download the source version from the maven repo: ```https://search.maven.org/remotecontent?filepath=com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2-sources.jar```. Keep the new names for the files (the ones that contain 3.0.2).
-
-## MCP Mappings
+## MCP Mappings and Patches
 The next part is to get the MCP mappings for your version. Go to mcp940/conf, and delete the entire patches folder, exceptor.json, joined.exc, joined.srg, STATIC_METHODS.txt, as well as fields.csv, methods.csv, and params.csv. You should already have the tsrg and the libraries text file from earlier.
 
-For the CSV files, there are two ways you can get them. The second method is recommended as it is quicker.
-
-The first method (which is slow!) is through Forge MDK. Download Forge MDK from https://files.minecraftforge.net/net/minecraftforge/forge/ that matches your Minecraft version (any Forge version works). Once downloaded, extract and run ```gradlew setupDecompWorkspace```. This will generate the mapping files at C:/Users/USERNAME/.gradle/caches/forge_gradle/mcp_repo/net/minecraft/mapping/VERSION. Open up that zip and extract the files to the conf folder. The mappings do not currently contain any parameter information, so params.csv does not exist. Create a new txt file with only "param,name,side" (without quotes) as its contents and rename to params.csv.
-
-The second method is through the fixer tool. You will need to download the client and server obfuscation maps, which you can find at the Minecraft wiki (https://minecraft.wiki/w/Java_Edition_VERSION) by looking for the "Obfuscation Maps" section. Download them to the conf folder in MCP as client.txt and server.txt. Once you've done that, run ```java -jar fixer.jar -c "YOUR_PATH/mcp940/conf" -mode csv```. This will generate all 3 CSV files, including params.csv.
+The new CSV files can be derived from the official mappings with my fixer tool. You will need to download the client and server obfuscation maps, which you can find at the Minecraft wiki (https://minecraft.wiki/w/Java_Edition_VERSION) by looking for the "Obfuscation Maps" section. Download them to the conf folder in MCP as client.txt and server.txt. Once you've done that, run ```java -jar fixer.jar -c "YOUR_PATH/mcp940/conf" -mode csv```. This will generate all 3 CSV files, including params.csv.
 
 For the patches, you will need the fixer tool again to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/release/VERSION" -o "YOUR_PATH/mcp940/conf" -mode patch```.
 
