@@ -133,7 +133,7 @@ Search for ```def process_rename(self, side):```. Scroll down a bit until you se
 
 Scroll down a bit more until you find ```# HINT: update reobf srg```. Delete the two ```updatefile``` lines that are below the comment, which should contain ```reoblk``` and ```excmeta```, respectively.
 
-Find ```if i.filename.startswith(p):```. Replace with ```if i.filename.startswith(p) and side == SERVER:```. This will prevent unnecessary class filtering on the client side.
+Find ```if i.filename.startswith(p):```. Replace with ```if i.filename.startswith(p) and side == SERVER and not i.filename.startswith("com/mojang/math"):```. This will prevent IgnorePkg from triggering on the client side and allow for com/mojang/math to be included as source on the server side.
 
 Find ```ignore_dirs = [os.path.normpath(p) for p in self.ignorepkg]``` (**2** instances) and replace both with ```ignore_dirs = []```.
 
