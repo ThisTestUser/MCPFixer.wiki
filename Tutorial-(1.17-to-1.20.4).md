@@ -23,8 +23,10 @@ Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar,
 ## Downloading Libraries
 To download libraries, run this command with my fixer tool: ```java -jar fixer.jar -v "MINECRAFT_VERSION" -w "YOUR_PATH/mcp940" -mode download```. This will eliminate the need for MCP to copy libraries. Note that the server JAR will also be downloaded to mcp940/jars and be decompiled by MCP. If you don't want that, rename or delete the server JAR.
 
+Now run the library adder: ```java -jar fixer.jar -w "YOUR_PATH/mcp940" -mode adder```. This will fetch additional libraries from MCPConfig that are required in the classpath. Look in joined.fernflower.libs.txt for the updated libraries list. You will see that the required libraries have been redirected to the MCP folder. Do not delete MCPConfig, though, as some libraries will still be referenced from there.
+
 ## MCP Mappings and Patches
-The next part is to get the MCP mappings for your version. Go to mcp940/conf, and delete the entire patches folder, exceptor.json, joined.exc, joined.srg, STATIC_METHODS.txt, as well as fields.csv, methods.csv, and params.csv. You should already have the tsrg and the libraries text file from earlier.
+The next part is to get the MCP mappings for your version. Go to mcp940/conf, and delete the entire patches folder, exceptor.json, joined.exc, joined.srg, STATIC_METHODS.txt, as well as fields.csv, methods.csv, and params.csv. You should already have the obf_to_intermediate.tsrg and the libraries text file from earlier.
 
 The new CSV files can be derived from the official mappings with my fixer tool. You will need to download the client and server obfuscation maps, which you can find at the Minecraft wiki (https://minecraft.wiki/w/Java_Edition_VERSION) by looking for the "Obfuscation Maps" section. Download them to the conf folder in MCP as client.txt and server.txt. Once you've done that, run ```java -jar fixer.jar -c "YOUR_PATH/mcp940/conf" -mode csv```. This will generate all 3 CSV files, including params.csv.
 
