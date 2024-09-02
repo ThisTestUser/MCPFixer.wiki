@@ -30,7 +30,7 @@ Rename the 3 files you downloaded to exactly the name shown below.
 
 Then, move all 3 files into mcp940/runtime/bin. The new files should replace the 3 JAR files that are already in there.
 
-For 1.16 and up, find the resources folder of this repository and download ```MCInjectorImpl.class```. Go to ```de/oceanlabs/mcp/mcinjector``` inside mcinjector.jar and replace the ```MCInjectorImpl.class``` that exists inside. This will prevent MCInjector from processing a library file that causes it to crash.
+For 1.16 and up, find the resources folder of this repository and download ```MCInjectorImpl.class```. Go to ```de/oceanlabs/mcp/mcinjector``` inside mcinjector.jar and replace the ```MCInjectorImpl.class``` that exists inside. This will prevent MCInjector from processing a library class file that causes it to crash.
 
 ## Downloading Libraries
 To download libraries, run this command with my fixer tool: ```java -jar fixer.jar -v "MINECRAFT_VERSION" -w "YOUR_PATH/mcp940" -mode download```. This will eliminate the need for MCP to copy libraries. Note that the server JAR will also be downloaded to mcp940/jars and be decompiled by MCP. If you don't want that, rename or delete the server JAR.
@@ -167,7 +167,7 @@ and replace with
 ```
 if i.filename.startswith(p) and side == SERVER:
 ```
-This prevents IgnorePkg from triggering in the client JAR, as every single class file is considered source.
+The above fix prevents IgnorePkg from triggering in the client JAR and incorrectly excluding source files.
 
 Find (**2** matches, replace **both**)
 ```
