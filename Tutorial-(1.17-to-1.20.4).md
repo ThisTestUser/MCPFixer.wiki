@@ -46,9 +46,9 @@ XClientLibPath  = %(DirConf)s/joined.fernflower.libs.txt
 XServerLibPath  = %(DirConf)s/joined.fernflower.libs.txt
 ```
 
-Find ```jsr305/```. There should be 2 results. Add ```;%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.0.0/java-objc-bridge-1.0.0.jar``` to the end of both lines. If on 1.18+, **also** append ```;%(DirJars)s/libraries/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar``` to the end of both lines. Now, check MCPConfig/versions/release/VERSION/config.json for the specific version of java-objc-bridge and annotations, and replace the version strings if they are different from what is on here. Also check the version of jsr305 and modify the version as needed.
+Find ```jsr305/```. There should be 2 results. Add ```;%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.0.0/java-objc-bridge-1.0.0.jar``` to the end of both lines. If on 1.18+, **also** append ```;%(DirJars)s/libraries/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar``` to the end of both lines. Now, check joined.fernflower.libs.txt for the specific version of java-objc-bridge and annotations, and replace the version strings if they are different from what is on here. Also check the version of jsr305 and modify the version as needed.
 
-Search for ```IgnorePkg```. Delete com from that list.
+Search for ```IgnorePkg```. Add ```,joptsimple``` to the end of that line. This is only to deal with an extra library in the server JAR.
 
 Delete the line starting with ```UpdateUrl```.
 
@@ -60,9 +60,9 @@ If your version is **1.18+**, replace everything after the equals sign (in CmdSS
 
 CmdSSReobf doesn't need to be modified, as reobfuscating isn't possible anyways.
 
-Find ```CmdFernFlower```. For **1.17.x only**, **Replace** (as in overwrite, so delete everything after first) everything after ```-jvn=1``` with ```-isl=0 -iib=1 -log=TRACE -cfg {libraries} {input} {output}```. For **1.18+**, the replacement script is ```-isl=0 -iib=1 -bsm=1 -dcl=1 -log=TRACE -cfg {libraries} {input} {output}```. Remember that ```-jvn=1``` should still exist in the command.
+Find ```CmdFernFlower```. For **1.17.x only**, replace after the equals sign with ```%s -jar %s -din=1 -rbr=1 -dgs=1 -asc=1 -rsy=1 -iec=1 -jvn=1 -isl=0 -iib=1 -log=TRACE -cfg {libraries} {input} {output}```. For **1.18+**, replace after the equals sign with ```%s -jar %s -din=1 -rbr=1 -dgs=1 -asc=1 -rsy=1 -iec=1 -jvn=1 -isl=0 -iib=1 -bsm=1 -dcl=1 -log=TRACE -cfg {libraries} {input} {output}```.
 
-Find ```CmdRecomp```. Look for two instances of 1.8, and replace with 16 for 1.17.x, or 17 if on 1.18+. This indicates that the resulting class files will require the correct version of Java to use.
+Find ```CmdRecomp```. Look for two instances of 1.8, and replace **both** with 16 for 1.17.x, or 17 if on 1.18+. This indicates that the resulting class files will require the correct version of Java to use.
 
 Even though 1.8 also appears in CmdRecompScala, you don't need to change it, as it isn't used anyways.
 
