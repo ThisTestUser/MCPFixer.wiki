@@ -119,7 +119,7 @@ Below the line ```pathsrclk =```, add ```libpath = {CLIENT: self.xclientlibpath,
 
 **Scroll down to** ```forkcmd =``` a few lines below. Replace the entire line with ```forkcmd = self.cmdfernflower.format(input=ffinput[side], output=pathsrclk[side], libraries=libpath[side])```.
 
-Now search for ```if pkglk[side]:```. This is where package-info.class is added, but after 1.17, that was removed. Change the line to ```if False:```.
+Now search for ```if pkglk[side]:```. This is where package-info.class is added, which we don't need anymore. Change the line to ```if False:```.
 
 Search for ```def process_rename(self, side):```. Scroll down a bit until you see ```regexps = {```. The mapping format has changed since the switch to Mojang mappings, so replace the 3 lines below with the following (make sure the indents are correct):
 
@@ -131,21 +131,7 @@ Search for ```def process_rename(self, side):```. Scroll down a bit until you se
 
 Scroll down a bit more until you find ```# HINT: update reobf srg```. Delete the two ```updatefile``` lines that are below the comment, which should contain ```reoblk``` and ```excmeta```, respectively.
 
-For **1.17.x**, if your default Java installation is not Java 16, you will need to link to it in the code to recompile correctly. Follow the instructions on how to do that below, for **1.17.x** only.
-
-First, download JDK 16 (preferably the compressed archive), and keep in mind the location where you extracted it.
-
-Then, find ```self.cmdrecomp =```, and above it, define a new variable by adding in a line, replacing YOUR_JDK_PATH with the path to JDK 16:
-
-```self.cmdjavac116 = r'"YOUR_JDK_PATH\bin\javac"'```
-
-Note that the 'r' is not a typo and is used to prevent Python from seeing the character ```\b```.
-
-Now, go back to the ```self.cmdrecomp``` line, and where you see ```% self.cmdjavac```, replace it with ```% self.cmdjavac116```.
-
-**This ends the instructions for replacing with Java 16 for 1.17.x.**
-
-For **1.18+**, the entire installation needs to be pointed to Java 17. Download JDK 17 and search for ```self.cmdjavac =```, replacing that with ```self.cmdjavac = r'"YOUR_JDK_PATH\bin\javac"'```, where YOUR_JDK_PATH with the path to Java 17. Now go to ```self.cmdjava =``` and replace that with ```self.cmdjava = r'"YOUR_JDK_PATH\bin\java"'```, also setting your Java path.
+If you default Java installation is too old, you'll need to point the Java path to a new version of Java. Download the latest JDK 16 (1.17.x) or JDK 17 (1.18+) and search for ```self.cmdjavac =```, replacing that with ```self.cmdjavac = r'"YOUR_JDK_PATH\bin\javac"'```, where YOUR_JDK_PATH with the path to Java 17. Now go to ```self.cmdjava =``` and replace that with ```self.cmdjava = r'"YOUR_JDK_PATH\bin\java"'```, also setting your Java path.
 
 Lastly, for 1.18+, the JAR signature needs to be removed before decompilation. Search for ```c = zip_in.read(i.filename)``` and add the following four lines below (be sure the indentation is correct):
 
