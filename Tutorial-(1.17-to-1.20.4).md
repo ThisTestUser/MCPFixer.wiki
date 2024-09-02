@@ -155,7 +155,7 @@ Find ```Creating SRGs```. Delete that line and the line below.
 
 Find ```Applying MCInjector```. Delete that line and 3 lines below. The last line deleted should have ```createclssrg``` in it.
 
-# decompile.py
+## decompile.py
 Find ```commands.setupjsr305()``` and delete it. Moving extra libraries is already handled by the fixer tool.
 
 ## Conclusion
