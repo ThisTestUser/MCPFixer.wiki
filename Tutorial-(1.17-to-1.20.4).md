@@ -131,9 +131,13 @@ Search for ```def process_rename(self, side):```. Scroll down a bit until you se
 
 Scroll down a bit more until you find ```# HINT: update reobf srg```. Delete the two ```updatefile``` lines that are below the comment, which should contain ```reoblk``` and ```excmeta```, respectively.
 
-If you default Java installation is too old, you'll need to point the Java path to a new version of Java. Download the latest JDK 16 (1.17.x) or JDK 17 (1.18+) (use compressed archive version for both) and search for ```self.cmdjavac =```, replacing that with ```self.cmdjavac = r'"YOUR_JDK_PATH\bin\javac"'```, where YOUR_JDK_PATH with the path to Java 17. Now go to ```self.cmdjava =``` and replace that with ```self.cmdjava = r'"YOUR_JDK_PATH\bin\java"'```, also setting your Java path.
+Find ```if i.filename.startswith(p):```. Replace with ```if i.filename.startswith(p) and side == SERVER:```. This will prevent unnecessary class filtering on the client side.
 
-Lastly, for 1.18+, the JAR signature needs to be removed before decompilation. Search for ```c = zip_in.read(i.filename)``` and add the following four lines below (be sure the indentation is correct):
+Find ```ignore_dirs = [os.path.normpath(p) for p in self.ignorepkg]``` (**2** instances) and replace both with ```ignore_dirs = []```.
+
+If you default Java installation is too old, you'll need to point the Java path to a new version of Java. Download the latest JDK 17 compressed archive and extract it a folder. Now search for ```self.cmdjavac =```, replacing that with ```self.cmdjavac = r'"YOUR_JDK_PATH\bin\javac"'```, where YOUR_JDK_PATH is the path to Java 17. Now go to ```self.cmdjava =``` and replace that with ```self.cmdjava = r'"YOUR_JDK_PATH\bin\java"'```, also setting YOUR_JDK_PATH.
+
+For 1.18+, the JAR signature needs to be removed before decompilation. Search for ```c = zip_in.read(i.filename)``` and add the following four lines below (be sure the indentation is correct):
 
 ```
 if i.filename == 'META-INF/MANIFEST.MF':
@@ -143,8 +147,6 @@ if i.filename.startswith('META-INF/MOJANGCS'):
 ```
 
 For 1.19 and above, find `if not os.path.exists(self.dirnatives):` and delete that line and two lines below.
-
-If in 1.19.1 and above, find `setupjsr305(self)` and replace 3.0.1 with 3.0.2 a few lines below.
 
 ## mcp.py
 This file is located at mcp940/runtime/mcp.py.
