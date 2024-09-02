@@ -131,7 +131,7 @@ Search for ```def process_rename(self, side):```. Scroll down a bit until you se
 
 Scroll down a bit more until you find ```# HINT: update reobf srg```. Delete the two ```updatefile``` lines that are below the comment, which should contain ```reoblk``` and ```excmeta```, respectively.
 
-If you default Java installation is too old, you'll need to point the Java path to a new version of Java. Download the latest JDK 16 (1.17.x) or JDK 17 (1.18+) and search for ```self.cmdjavac =```, replacing that with ```self.cmdjavac = r'"YOUR_JDK_PATH\bin\javac"'```, where YOUR_JDK_PATH with the path to Java 17. Now go to ```self.cmdjava =``` and replace that with ```self.cmdjava = r'"YOUR_JDK_PATH\bin\java"'```, also setting your Java path.
+If you default Java installation is too old, you'll need to point the Java path to a new version of Java. Download the latest JDK 16 (1.17.x) or JDK 17 (1.18+) (use compressed archive version for both) and search for ```self.cmdjavac =```, replacing that with ```self.cmdjavac = r'"YOUR_JDK_PATH\bin\javac"'```, where YOUR_JDK_PATH with the path to Java 17. Now go to ```self.cmdjava =``` and replace that with ```self.cmdjava = r'"YOUR_JDK_PATH\bin\java"'```, also setting your Java path.
 
 Lastly, for 1.18+, the JAR signature needs to be removed before decompilation. Search for ```c = zip_in.read(i.filename)``` and add the following four lines below (be sure the indentation is correct):
 
