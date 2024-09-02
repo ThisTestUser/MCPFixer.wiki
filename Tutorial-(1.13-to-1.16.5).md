@@ -7,8 +7,8 @@ The first thing you want to do is to download mcp940.zip (https://minecraft.wiki
 
 Then, clone MCPConfig (https://github.com/MinecraftForge/MCPConfig/tree/0cdc6055297f0b30cf3e27e59317f229a30863a6) (you MUST use this version, not the newest) and run gradlew :VERSION:makeSRG to get the joined.srg file. For access.txt and exceptions.txt, run gradlew :VERSION:fixAccessLevels and gradlew :VERSION:makeExceptions respectively, although access.txt is only non-empty from 1.13-1.13.2 and exceptions.txt is always empty for versions relevant to this guide.
 
-## JARs
-For the 3 required library JARs (ForgeFlower, MCInjector, and SpecialSource), you need to find config.json at MCPConfig/versions/release/VERSION. This will give you the versions of the 3 libraries you need to download.
+## Runtime JARs
+For the 3 required runtime JARs (ForgeFlower, MCInjector, and SpecialSource), you will need to find config.json at MCPConfig/versions/release/VERSION. This will give you the versions of the 3 libraries you need to download.
 
 The first two libraries can be found on the Forge maven website. Example links for MCInjector and ForgeFlower are below (swap out the version number for your version):
 
@@ -107,7 +107,7 @@ Find the line that starts with ```IgnorePkg```. Add ```,joptsimple``` to the end
 
 For 1.15.2 and up, add "-isl=0" after "-jvn=1" at the line beginning with "CmdFernflower".
 
-## Commands.py
+## commands.py
 **It is highly recommended to use Notepad++ to do the following edits.**
 
 Head over to mcp940/runtime, and open up commands.py.
