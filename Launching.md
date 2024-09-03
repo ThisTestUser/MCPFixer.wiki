@@ -25,7 +25,7 @@ Then change the Java version as to what is required for running that version of 
 ## Server Setup
 In Eclipse, remove the old Minecraft server JAR from the libraries and add the current server JAR (minecraft_server.1.XX.jar). Then, modify the Java version to what is required, which will be the same as the client Java version.
 
-For 1.17 and above, head to MCPConfig/versions/release/YOUR_VERSION/config.json. Look at the libraries listed, and add all of them to the classpath except for the mergetool library.
+For 1.17 and above, head to MCPConfig/versions/release/YOUR_VERSION/config.json. Look at the libraries listed for the server, and add all of them to the classpath.
 
 ## Additional Notes
 If you downloaded the libraries using my fixer JAR, the assets will not be copied. Instead of copying the entire folder, you can create a directory junction that points to the original assets folder instead. You can also just ignore the issue, as the assets aren't mandatory (only sounds and other languages are stored there).
