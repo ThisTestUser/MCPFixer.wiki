@@ -2,14 +2,14 @@
 
 **_WARNING: If you are running any version at or below 1.18, do NOT join servers unless you know for sure the log4j exploit is patched. ENSURE that the com.mojang.patchy library contains an org folder that leads to JndiLookup.class!_**
 
-In order to launch from the Eclipse IDE, you need to ensure that the libraries are linked to the project in the classpath. The workspace to be selected at the startup screen is at mcp940/eclipse. After launching, you'll see two projects, Client and Server. Instructions on setting up the server project can be found below the client setup instructions.
+In order to launch from the Eclipse IDE, you need to ensure that the libraries are linked to the projects in the classpath. The workspace to be selected at the startup screen is at mcp940/eclipse. After launching, you'll see two projects, Client and Server.
 
-For the client, there are two ways you can add libraries, automatic and manual. Choose a method to follow below.
+For both projects, there are two ways you can add libraries, automatic and manual. Choose a method to follow below.
 
 ## Automatic
-Simply run the Fixer: ```java -jar fixer.jar -w PATH_TO_MCP_FOLDER -mode libraries```, where PATH_TO_MCP_FOLDER is your MCP folder location. If you ran decompile.bat, there shouldn't be any errors.
+Simply run the Fixer: ```java -jar fixer.jar -w PATH_TO_MCP_FOLDER -mode libraries```, where PATH_TO_MCP_FOLDER is your MCP folder location. If you finished the decompile tutorial, everything will be configured properly. If the server JAR is not downloaded, the server project will not be fixed, so you'll have to delete it from Eclipse.
 
-## Manual
+## Manual - Client
 In Eclipse, remove all unresolved libraries, and then add **ALL** libraries (JAR files) that are in jars/libraries.
 
 Also add the vanilla JAR in jars/versions.
@@ -22,10 +22,10 @@ The folder name should be 1.XX-natives.
 
 Then change the Java version as to what is required for running that version of Minecraft. You should be able to find this on the wiki.
 
-## Server Setup
+## Manual - Server
 In Eclipse, remove the old Minecraft server JAR from the libraries and add the current server JAR (minecraft_server.1.XX.jar). Then, modify the Java version to what is required, which will be the same as the client Java version.
 
-For 1.17 and above, head to MCPConfig/versions/release/YOUR_VERSION/config.json. Look at the libraries listed for the server, and add all of them to the classpath.
+For 1.17 and above, head to MCPConfig/versions/release/YOUR_VERSION/config.json. Look at the libraries listed for the server, and add them all to the classpath.
 
 ## Additional Notes
 If you downloaded the libraries using my fixer JAR, the assets will not be copied. Instead of copying the entire folder, you can create a directory junction that points to the original assets folder instead. You can also just ignore the issue, as the assets aren't mandatory (only sounds and other languages are stored there).
