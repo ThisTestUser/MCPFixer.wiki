@@ -10,7 +10,7 @@ For both projects, there are two ways you can add libraries, automatic and manua
 Simply run the Fixer: ```java -jar fixer.jar -w PATH_TO_MCP_FOLDER -mode libraries```, where PATH_TO_MCP_FOLDER is your MCP folder location. If you finished the decompile tutorial before running this command, everything will be configured properly. If the server JAR is not downloaded, the server project will not be fixed, so you'll have to delete it from Eclipse.
 
 ## Manual - Client
-In Eclipse, remove all unresolved libraries, and then add **ALL** libraries (JAR files) that are in jars/libraries.
+In Eclipse, remove all unresolved libraries, and then add **all** libraries (JAR files) that are in jars/libraries.
 
 Also add the vanilla JAR in jars/versions.
 
@@ -26,6 +26,8 @@ Then change the Java version as to what is required for running that version of 
 In Eclipse, remove the old Minecraft server JAR from the libraries and add the current server JAR (minecraft_server.1.XX.jar). Then, modify the Java version to what is required, which will be the same as the client Java version.
 
 For 1.17 and above, head to MCPConfig/versions/release/YOUR_VERSION/config.json. Look at the libraries listed for the server, and add them all to the classpath.
+
+For 1.18 and above, you will also have to add server libraries manually, as they are now separate from the server JAR. Add all libraries that are in jars/serverLibraries. That folder is created by the fixer tool when downloading the server JAR.
 
 ## Additional Notes
 If you downloaded the libraries using my fixer JAR (which you should have done), the assets will not be copied. Instead of copying the entire folder, you can create a directory junction that points to the original assets folder instead. You can also just ignore the issue, as the assets aren't mandatory (only sounds and other languages are stored there).
