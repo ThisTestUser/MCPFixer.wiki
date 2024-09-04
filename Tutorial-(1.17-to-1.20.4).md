@@ -25,6 +25,8 @@ For 1.17.x, find the resources folder of this repository and download ```Paramet
 ## Downloading Libraries
 To download libraries, run this command with my fixer tool: ```java -jar fixer.jar -v "MINECRAFT_VERSION" -w "YOUR_PATH/mcp940" -mode download```. This will eliminate the need for MCP to copy libraries. Note that the server JAR will also be downloaded to mcp940/jars and be decompiled by MCP. If you don't want that, rename or delete the server JAR.
 
+For 1.18 and up, the fixer tool will automatically handle the bundled server JAR by extracting its libraries and actual server JAR. You don't need to worry about this, but if you are going to manually download the server JAR just know that extra steps are needed here.
+
 Now run the library adder: ```java -jar fixer.jar -w "YOUR_PATH/mcp940" -mode adder```. This will fetch additional libraries from MCPConfig that are required in the classpath. Look in joined.fernflower.libs.txt for the updated libraries list. You will see that the required libraries have been redirected to the MCP folder. Do not delete MCPConfig, though, as some libraries will still be referenced from there.
 
 ## MCP Mappings and Patches
