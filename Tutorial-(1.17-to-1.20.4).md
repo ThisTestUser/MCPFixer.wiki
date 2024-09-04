@@ -48,7 +48,7 @@ XClientLibPath  = %(DirConf)s/joined.fernflower.libs.txt
 XServerLibPath  = %(DirConf)s/joined.fernflower.libs.txt
 ```
 
-Find ```jsr305/```. There should be 2 results. Add ```;%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.0.0/java-objc-bridge-1.0.0.jar``` to the end of both lines. If on 1.18+, **also** append ```;%(DirJars)s/libraries/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar``` to the end of both lines. Now, check joined.fernflower.libs.txt for the specific version of java-objc-bridge and annotations, and replace the version strings if they are different from what is on here. Also check the version of jsr305 and modify the version as needed.
+Find ```jsr305/```. There should be 2 results. Add ```;%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.0.0/java-objc-bridge-1.0.0.jar``` to the end of the first line (ClassPathClient). If on 1.18+, **also** append ```;%(DirJars)s/libraries/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar``` to the end of both lines. Now, check joined.fernflower.libs.txt for the specific version of java-objc-bridge and annotations, and replace the version strings if they are different from what is on here. Also check the version of jsr305 and modify the version as needed.
 
 Search for ```IgnorePkg```. Add ```,joptsimple,META-INF``` to the end of that line. This is only to deal with extra library class files in the server JAR.
 
