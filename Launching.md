@@ -20,10 +20,10 @@ For **1.18.2 and below**, add the natives folder to the "Native Libraries" secti
 
 The folder name should be 1.XX-natives.
 
-Then change the Java version as to what is required for running that version of Minecraft. You should be able to find this on the wiki.
+Then change the Java version in the build path to the minimum required for running that version of Minecraft. You should be able to find this on the wiki.
 
 ## Manual - Server
-In Eclipse, remove the old Minecraft server JAR from the libraries and add the current server JAR (minecraft_server.1.XX.jar). Then, modify the Java version to what is required, which will be the same as the client Java version.
+In Eclipse, remove the old Minecraft server JAR from the libraries and add the current server JAR (minecraft_server.1.XX.jar). Then, modify the Java version in the build path to the minimum required, which will be the same as the client Java version.
 
 For 1.17 and above, head to MCPConfig/versions/release/YOUR_VERSION/config.json. Look at the libraries listed for the server, and add them all to the classpath.
 
