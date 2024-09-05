@@ -177,9 +177,7 @@ Find ```Applying MCInjector```. Delete that line and 3 lines below. The last lin
 Find ```commands.setupjsr305()``` and delete it. Moving extra libraries is already handled by the fixer tool.
 
 ## Conclusion
-**Notice:** In 1.18.x, there may be some recompilation issues, both in the IDE and the compiler via the MCP script. I managed to to fix the IDE issue (which occurred in ScheduledTick) by commenting the broken line and then quickly uncommenting it. There is no issue in the code to be fixed.
-
-At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere. Note that starting from 1.18, the MCP compiler may fail, but the code will still work in Eclipse.
+At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere. Be sure to use the latest version of JDK 17, as earlier versions have some compilation issues in 1.18.x.
 
 Since the official mappings were used, there should be no issues with the resulting code, provided you configured your IDE to use the correct Java version.
 
