@@ -139,7 +139,21 @@ Find ```if i.filename.startswith(p):```. Replace with ```if i.filename.startswit
 
 Find ```ignore_dirs = [os.path.normpath(p) for p in self.ignorepkg]``` (**2** instances) and replace both with ```ignore_dirs = []```.
 
-If you default Java installation is too old, you'll need to point the Java path to a new version of Java. Download the latest JDK 17 compressed archive and extract it a folder. Now search for ```self.cmdjavac =```, replacing that with ```self.cmdjavac = r'"YOUR_JDK_PATH\bin\javac"'```, where YOUR_JDK_PATH is the path to Java 17. Now go to ```self.cmdjava =``` and replace that with ```self.cmdjava = r'"YOUR_JDK_PATH\bin\java"'```, also setting YOUR_JDK_PATH.
+Find ```configpathserver.extend(configpathserver)```. This is a typo in the MCP code. Change it to ```cpathserver.extend(configpathserver)```.
+
+If in 1.18 and above, you need to load libraries for the server into the classpath, as they are now separate from the server JAR. Add ```addserverlibs('jars/serverLibraries', cpathserver)``` above ```self.cpathserver = [os.path.normpath(p) for p in cpathserver]```.
+
+Then, above ```def reallyrmtree(path):```, paste in this definition of ```addserverlibs```:
+```
+def addserverlibs(folder, liblist):
+    for root, dirs, files in os.walk(folder):
+        for file in files:
+            if file.endswith(".jar"):
+                liblist.append(os.path.join(root, file))
+    return liblist
+```
+
+If your default Java installation is too old, you'll need to point the Java path to a new version of Java. Download the latest JDK 17 compressed archive and extract it a folder. Now search for ```self.cmdjavac =```, replacing that with ```self.cmdjavac = r'"YOUR_JDK_PATH\bin\javac"'```, where YOUR_JDK_PATH is the path to Java 17. Now go to ```self.cmdjava =``` and replace that with ```self.cmdjava = r'"YOUR_JDK_PATH\bin\java"'```, also setting YOUR_JDK_PATH.
 
 For 1.18+, the JAR signature needs to be removed before decompilation. Search for ```c = zip_in.read(i.filename)``` and add the following four lines below (be sure the indentation is correct):
 
