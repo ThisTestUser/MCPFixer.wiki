@@ -18,6 +18,19 @@ Now for each project, right click, go to properties, and Java Compiler. Again, m
 
 Go to the drop down next to the run button to edit run configurations. For both Client and Server, delete```-Xincgc```. In 1.16 and above, change the Server main class to ```net.minecraft.server.Main```.
 
+For 1.17 and above, open mcp940/eclipse/Server/.project. Find ```<arguments>1.0-name-matches-false-false-libraries</arguments>```. Replace with ```<arguments>1.0-name-matches-false-true-(libraries|serverLibraries)</arguments>```. Also look for the last instance of ```</filter>``` and paste the following below.
+```
+		<filter>
+			<id>1462950235937</id>
+			<name>jars/serverLibraries</name>
+			<type>29</type>
+			<matcher>
+				<id>org.eclipse.ui.ide.multiFilter</id>
+				<arguments>1.0-name-matches-false-false-*</arguments>
+			</matcher>
+		</filter>
+```
+
 ## Manual - Client
 In Eclipse, remove all unresolved libraries, and then add **all** libraries (JAR files) that are in jars/libraries.
 
