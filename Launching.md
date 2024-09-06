@@ -1,8 +1,8 @@
 **Note: This page should be viewed after the tutorial page!**
 
-**_WARNING: If you are running any version at or below 1.18, do NOT join servers unless you know for sure the log4j exploit is patched. ENSURE that the com.mojang.patchy library contains an org folder that leads to JndiLookup.class!_**
+**_WARNING: If you are running any version at or below 1.18, make sure the log4j exploit is patched. For the client, ensure that the com.mojang.patchy library contains an org folder that leads to JndiLookup.class before joining any server. For the server, make sure you apply the log4j fix with the internet turned off first. Do not take risks!_**
 
-In order to launch from the Eclipse IDE, you need to ensure that the libraries are linked to the projects in the classpath. The workspace to be selected at the startup screen is at mcp940/eclipse. After launching, you'll see two projects, Client and Server.
+In order to launch from the Eclipse IDE, you need to ensure that the libraries are linked to the projects in the classpath. The workspace to be selected at the startup screen is at mcp940/eclipse. There are two projects there, Client and Server. If you intend to the use the fixer to fix your classpath, do  not start Eclipse until you've run the fixer.
 
 For both projects, there are two ways you can add libraries, automatic and manual. Choose a method to follow below.
 
