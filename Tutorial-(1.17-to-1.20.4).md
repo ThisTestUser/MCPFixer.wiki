@@ -100,8 +100,7 @@ Find ```self.has_exc = False```. Change False to True.
 
 Find ```def applyss(```. A couple of changes are needed in this function for this to work:
 
-Find ```cplk = {CLIENT: self.``` (right below def applyss) and paste the following lines above:
-
+Start by pasting the below lines right below ```def applyss(```.
 ```
 mapping = {CLIENT: self.xclientmappings, SERVER: self.xservermappings}
 libpath = {CLIENT: self.xclientlibpath, SERVER: self.xserverlibpath}
