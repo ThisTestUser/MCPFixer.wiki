@@ -32,7 +32,11 @@ Now run the library adder: ```java -jar fixer.jar -w "YOUR_PATH/mcp940" -mode ad
 ## MCP Mappings and Patches
 The next part is to get the MCP mappings for your version. Go to mcp940/conf, and delete the entire patches folder, exceptor.json, joined.exc, joined.srg, STATIC_METHODS.txt, as well as fields.csv, methods.csv, and params.csv. You should already have the obf_to_intermediate.tsrg and the libraries text file from earlier.
 
-The new CSV files can be derived from the official mappings with my fixer tool. You will need to download the client and server obfuscation maps, which you can find at the Minecraft wiki (https://minecraft.wiki/w/Java_Edition_VERSION) by looking for the "Obfuscation Maps" section. Download them to the conf folder in MCP as client.txt and server.txt. Once you've done that, run ```java -jar fixer.jar -c "YOUR_PATH/mcp940/conf" -mode csv```. This will generate all 3 CSV files, including params.csv.
+The new CSV files can be derived from the official mappings with my fixer tool. You will need to download the client and server obfuscation maps, which you can find at the Minecraft wiki (https://minecraft.wiki/w/Java_Edition_VERSION) by looking for the "Obfuscation Maps" section. Download them to the conf folder in MCP as client.txt and server.txt.
+
+The obfuscation maps will not contain parameter names, nor will they contain javadocs (comments). If you would like to include community-sourced names and comments, head to the ParchmentMC maven repository at https://ldtteam.jfrog.io/ui/native/parchmentmc-public/org/parchmentmc/data/ and download the mappings for your version. The ZIP file you download **must** contain the word **checked**, do not use any other versions or the code will not recompile correctly. Extract the JSON file inside to the conf folder in MCP.
+
+Now, run ```java -jar fixer.jar -c "YOUR_PATH/mcp940/conf" -mode csv```. This will generate all 3 CSV files. If you included the ParchmentMC JSON you will see that params.csv has entries inside.
 
 For the patches, you will need the fixer tool again to reformat them to the MCP format. Run ```java -jar fixer.jar -i "YOUR_PATH/MCPConfig/versions/release/VERSION" -o "YOUR_PATH/mcp940/conf" -mode patch```.
 
@@ -136,6 +140,12 @@ Search for ```def process_rename(self, side):```. Scroll down a bit until you se
 Scroll down a bit more until you find ```# HINT: update reobf srg```. Delete the two ```updatefile``` lines that are below the comment, which should contain ```reoblk``` and ```excmeta```, respectively.
 
 Find ```if i.filename.startswith(p):```. Replace with ```if i.filename.startswith(p) and side == SERVER and not i.filename.startswith("com/mojang/math"):```. This will prevent IgnorePkg from triggering on the client side and allow for com/mojang/math to be included as source on the server side.
+
+Find ```wrapper = TextWrapper(width=120)```. Replace the contents inside ```regexps = {``` with the following (check indents). This will allow comments to be placed above fields and methods when the ParchmentMC mappings are used.
+```
+'field': re.compile(r'^(?P<indent> {4}|\t)(?:[\w$.[\]]+ )*(?P<name>f_[0-9]+_) *(?:=|;)'),
+'method': re.compile(r'^(?P<indent> {4}|\t)(?:[\w$.[\]]+ )*(?P<name>m_[0-9]+_)\('),
+```
 
 Find ```ignore_dirs = [os.path.normpath(p) for p in self.ignorepkg]``` (**2** instances) and replace both with ```ignore_dirs = []```.
 
