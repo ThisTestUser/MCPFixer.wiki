@@ -180,7 +180,9 @@ This file is located at mcp940/runtime/mcp.py.
 
 Find ```Creating SRGs```. Delete that line and the line below.
 
-Find ```Applying MCInjector```. Delete that line and 3 lines below. The last line deleted should have ```createclssrg``` in it.
+Find ```Applying MCInjector```. Delete that line and the line below.
+
+Find ```Creating renamed srg```. Delete that line and the line below.
 
 ## decompile.py
 Find ```commands.setupjsr305()``` and delete it. Moving extra libraries is already handled by the fixer tool.
