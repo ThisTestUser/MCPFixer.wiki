@@ -12,6 +12,8 @@ The tutorial pages provided do not officially support snapshot or pre-release ve
 
 First, see if your version can be found in MCPConfig (https://github.com/MinecraftForge/MCPConfig/tree/master/versions). If it isn't there, nothing much can be done, unless you want to create your own mappings and patches.
 
-Once you find it, look for a patches folder as well as joined.tsrg. The joined.tsrg (and constructors.txt for versions before 1.17) is absolutely necessary, while the patches folder is needed to fix compile issues. If the patches folder isn't there, you can try to use patches from a nearby version, but there will be a number of issues in the code to fix. The lack of a patches folder may also indicate other issues (for example, 20w14inf fails to decompile for 2 methods).
+Once you find it, look for a patches folder as well as joined.tsrg. The joined.tsrg (and constructors.txt for versions before 1.17) is absolutely necessary, while the patches folder is needed to fix compile issues. If the patches folder isn't there, you can try to use patches from a nearby version, but there will be a number of issues in the code to fix. The lack of a patches folder may also indicate other issues (for example, 20w14inf fails to decompile for some classes).
 
+Create a file named ```gradle.properties``` in the MCPConfig directory. Inside, paste the line ```type=snapshot``` for snapshot versions or ```type=pre``` for pre-release versions.
 
+You will need to get the closest release version to your version. When following the tutorial, use that release version to determine what to do, except you would use the MCPConfig files that corresponds to your snapshot/pre-release version. This should work fine, but if it doesn't first look in config.json to see if the commands have changed.
