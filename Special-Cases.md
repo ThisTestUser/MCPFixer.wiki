@@ -10,5 +10,8 @@ To generate the CSV files, run ```java -jar fixer.jar -c "YOUR_PATH/mcp940/conf"
 ## Decompiling Snapshots
 The tutorial pages provided do not officially support snapshot or pre-release versions. However, you can get it to work with a few extra steps.
 
+First, see if your version can be found in MCPConfig (https://github.com/MinecraftForge/MCPConfig/tree/master/versions). If it isn't there, nothing much can be done, unless you want to create your own mappings and patches.
+
+Once you find it, look for a patches folder as well as joined.tsrg. The joined.tsrg (and constructors.txt for versions before 1.17) is absolutely necessary, while the patches folder is needed to fix compile issues. If the patches folder isn't there, you can try to use patches from a nearby version, but there will be a number of issues in the code to fix. The lack of a patches folder may also indicate other issues (for example, 20w14inf fails to decompile for 2 methods).
 
 
