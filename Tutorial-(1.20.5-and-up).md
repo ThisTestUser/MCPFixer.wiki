@@ -50,21 +50,19 @@ XServerLibPath  = %(DirConf)s/joined.fernflower.libs.txt
 
 Find ```jsr305/```. There should be 2 results. Add ```,%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.1/java-objc-bridge-1.1.jar``` to the end of the first line (ClassPathClient). **Also** append ```,%(DirJars)s/libraries/org/jetbrains/annotations/24.0.1/annotations-24.0.1.jar``` to the end of both lines. Now, check joined.fernflower.libs.txt for the specific version of java-objc-bridge and annotations, and replace the version strings if they are different from what is on here. Do the same for the jsr305 library.
 
-Search for ```IgnorePkg```. Add ```,joptsimple,META-INF``` to the end of that line. This is only to deal with extra library class files in the server JAR.
+Search for ```IgnorePkg```. Replace everything after the equals sign with ```META-INF```. The only thing to ignore in the JAR file is the signature.
 
 Delete the line starting with ```UpdateUrl```.
 
 Find ```SpecialSource```, below the section that starts with ```[COMMANDS]```. Currently it links to specialsource.jar, so change it to ForgeAutoRenamingTool.jar. MCInjector has no replacement, so it isn't necessary to change the line above.
 
-Find ```CmdSS```. For **1.17.x only**, replace everything after the equals sign with ```%s -jar %s --jar-in {input} --jar-out {output} --mapping-format tsrg2 --mappings {mappings} --fernflower-meta --cfg {libraries} --create-inits --fix-param-annotations```.
-
-If your version is **1.18+**, replace everything after the equals sign (in CmdSS) with ```%s -jar %s --input {input} --output {output} --map {mappings} --cfg {libraries} --ann-fix --ids-fix --src-fix --record-fix```.
+Find ```CmdSS```. Replace everything after the equals sign with ```%s -jar %s --input {input} --output {output} --map {mappings} --cfg {libraries} --ann-fix --ids-fix --src-fix --record-fix```.
 
 CmdSSReobf doesn't need to be modified, as reobfuscating isn't possible anyways.
 
-Find ```CmdFernFlower```. For **1.17.x only**, replace after the equals sign with ```%s -jar %s -din=1 -rbr=1 -dgs=1 -asc=1 -rsy=1 -iec=1 -jvn=1 -isl=0 -iib=1 -log=TRACE -cfg {libraries} {input} {output}```. For **1.18+**, replace after the equals sign with ```%s -jar %s -din=1 -rbr=1 -dgs=1 -asc=1 -rsy=1 -iec=1 -jvn=1 -isl=0 -iib=1 -bsm=1 -dcl=1 -log=TRACE -cfg {libraries} {input} {output}```.
+Find ```CmdFernFlower```. Replace after the equals sign with ```%s -jar %s --decompile-inner --remove-bridge --decompile-generics --ascii-strings --remove-synthetic --include-classpath --variable-renaming=jad --ignore-invalid-bytecode --bytecode-source-mapping --dump-code-lines --indent-string="    " --log-level=TRACE -cfg {libraries} {input} {output}```.
 
-Find ```CmdRecomp```. Look for two instances of 1.8, and replace **both** with 16 for 1.17.x, or 17 if on 1.18+. This indicates that the resulting class files will require the correct version of Java to use.
+Find ```CmdRecomp```. Look for two instances of 1.8, and replace **both** with 21. This indicates that the resulting class files will require the correct version of Java to use.
 
 Even though 1.8 also appears in CmdRecompScala, you don't need to change it, as it isn't used anyways.
 
@@ -73,13 +71,13 @@ This file is located at mcp940/runtime/commands.py. Remember that indentations a
 
 Find ```self.checkcommand('mcinjector', '%s --version' % self.exceptor, java=True)```. Delete this line and the if statement above. 
 
-For 1.18+, find ```self.checkcommand('specialsource', '%s --version' % self.specialsource, java=True)```, and also delete that line and the line above.
+Find ```self.checkcommand('specialsource', '%s --version' % self.specialsource, java=True)```, and also delete that line and the line above.
 
 Find ```self.has_srg = False```. Change False to True.
 
-For 1.18+, delete the line ```jarslwjgl.append(os.path.join(self.dirjars,self.mcLibraries['jinput']['filename']))```.
+Find and delete the line ```jarslwjgl.append(os.path.join(self.dirjars,self.mcLibraries['jinput']['filename']))```.
 
-Find and delete ```jarslwjgl.append(os.path.join(self.dirjars,self.mcLibraries['lwjgl_util']['filename']))```.
+Also delete the line ```jarslwjgl.append(os.path.join(self.dirjars,self.mcLibraries['lwjgl_util']['filename']))```.
 
 Find ```# HINT: We read keys relevant to exceptor```. Add the following lines below:
 
