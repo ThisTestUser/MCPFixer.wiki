@@ -36,13 +36,11 @@ For 1.16 and up, find the resources folder of this repository and download ```MC
 To download libraries, run this command with my fixer tool: ```java -jar fixer.jar -v "MINECRAFT_VERSION" -w "YOUR_PATH/mcp940" -mode download```. This will eliminate the need for MCP to copy libraries. Note that the server JAR will also be downloaded to mcp940/jars and be decompiled by MCP. If you don't want that, rename or delete the server JAR.
 
 ## Configs
-For 1.15.1 and below, download the correct mappings for your version [here](https://mcpbot.unascribed.com/). Both the mcp_snapshot and mcp_stable versions should work, although some snapshots may result in compilation errors.
+First, head to this link and find the right mapping for your Minecraft version: https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_snapshot/maven-metadata.xml
 
-For versions not listed on the above link except 1.16.5, download the Forge MDK and open build.gradle. Look for the mapping channel and the version. Use the link below and replace with your date and version. The Minecraft version found on the build.gradle file may be different from the Minecraft version you are decompiling, which is okay: Use the build.gradle Minecraft version instead.
+You should get the latest mapping release for a specific Minecraft version. For 1.15.2, there isn't a mapping release, so simply use the 1.15.1 mappings. Now replace the link below with your mapping version and download it.
 
 https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_snapshot/20210309-1.16.5/mcp_snapshot-20210309-1.16.5.zip
-
-For 1.16.5, use the link above.
 
 Once you've downloaded the mappings file, extract the 3 CSVs to the mcp940/conf folder. This should replace the 3 CSVs that already exist in the folder. 
 
