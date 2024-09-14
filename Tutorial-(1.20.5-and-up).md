@@ -118,7 +118,7 @@ Below the line ```pathsrclk =```, add ```libpath = {CLIENT: self.xclientlibpath,
 
 **Scroll down to** ```forkcmd =``` a few lines below. Replace the entire line with ```forkcmd = self.cmdfernflower.format(input=ffinput[side], output=pathsrclk[side], libraries=libpath[side])```.
 
-Just below the ```forkcmd``` statement you will see a line that starts with ```#HINT: For debugging purposes```. Delete that line and all lines after up to the end of the method at ```zipjar.extractall(pathsrclk[side])```. This is because VineFlower now outputs the class files individually instead of outputting a single JAR.
+Just below the ```forkcmd``` statement you will see a line that starts with ```#HINT: For debugging purposes```. Delete that line and all lines after up to and including the end of the method at ```zipjar.extractall(pathsrclk[side])```. This is needed because VineFlower now outputs the class files individually instead of outputting a single JAR.
 
 Now search for ```if pkglk[side]:```. This is where package-info.class is added, which we don't need anymore. Change the line to ```if False:```.
 
