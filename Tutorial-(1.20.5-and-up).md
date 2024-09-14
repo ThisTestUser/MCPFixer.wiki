@@ -130,19 +130,15 @@ Search for ```def process_rename(self, side):```. Scroll down a bit until you se
 
 Scroll down a bit more until you find ```# HINT: update reobf srg```. Delete the two ```updatefile``` lines that are below the comment, which should contain ```reoblk``` and ```excmeta```, respectively.
 
-Find ```if i.filename.startswith(p):```. Replace with ```if i.filename.startswith(p) and side == SERVER and not i.filename.startswith("com/mojang/math"):```. This will prevent IgnorePkg from triggering on the client side and allow for com/mojang/math to be included as source on the server side.
-
 Find ```wrapper = TextWrapper(width=120)```. Replace the contents inside ```regexps = {``` with the following (check indents). This will allow comments to be placed above fields and methods when the ParchmentMC mappings are used.
 ```
 'field': re.compile(r'^(?P<indent> {4}|\t)(?:[\w$.[\]]+ )*(?P<name>f_[0-9]+_) *(?:=|;)'),
 'method': re.compile(r'^(?P<indent> {4}|\t)(?:[\w$.[\]]+ )*(?P<name>m_[0-9]+_)\('),
 ```
 
-Find ```ignore_dirs = [os.path.normpath(p) for p in self.ignorepkg]``` (**2** instances) and replace both with ```ignore_dirs = []```.
-
 Find ```configpathserver.extend(configpathserver)```. This is a typo in the MCP code. Change it to ```cpathserver.extend(configpathserver)```.
 
-If in 1.18 and above, you need to load libraries for the server into the classpath, as they are now separate from the server JAR. Add ```addserverlibs('jars/serverLibraries', cpathserver)``` above ```self.cpathserver = [os.path.normpath(p) for p in cpathserver]```.
+Add ```addserverlibs('jars/serverLibraries', cpathserver)``` above ```self.cpathserver = [os.path.normpath(p) for p in cpathserver]```. This will add the classpath the server JAR needs to recompile.
 
 Then, above ```def reallyrmtree(path):```, paste in this definition of ```addserverlibs```:
 ```
