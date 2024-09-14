@@ -14,7 +14,7 @@ https://maven.minecraftforge.net/org/vineflower/vineflower/1.10.1/vineflower-1.1
 
 https://maven.minecraftforge.net/net/minecraftforge/ForgeAutoRenamingTool/1.0.8/ForgeAutoRenamingTool-1.0.8-all.jar
 
-Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar, fernflower.jar, and specialsource.jar. Rename the ForgeFlower JAR to fernflower.jar, and ForgeAutoRenamingTool to ForgeAutoRenamingTool.jar. Then drag them inside the bin bolder.
+Once you've downloaded them, go to mcp940/runtime/bin and delete mcinjector.jar, fernflower.jar, and specialsource.jar. Rename the VineFlower JAR to fernflower.jar, and ForgeAutoRenamingTool to ForgeAutoRenamingTool.jar. Then drag them inside the bin bolder.
 
 ## Downloading Libraries
 To download libraries, run this command with my fixer tool: ```java -jar fixer.jar -v "MINECRAFT_VERSION" -w "YOUR_PATH/mcp940" -mode download```. This will eliminate the need for MCP to copy libraries. Note that the server JAR will also be downloaded to mcp940/jars and be decompiled by MCP. If you don't want that, rename or delete the server JAR.
@@ -48,13 +48,13 @@ XClientLibPath  = %(DirConf)s/joined.fernflower.libs.txt
 XServerLibPath  = %(DirConf)s/joined.fernflower.libs.txt
 ```
 
-Find ```jsr305/```. There should be 2 results. Add ```,%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.0.0/java-objc-bridge-1.0.0.jar``` to the end of the first line (ClassPathClient). If on 1.18+, **also** append ```,%(DirJars)s/libraries/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar``` to the end of both lines. Now, check joined.fernflower.libs.txt for the specific version of java-objc-bridge and annotations, and replace the version strings if they are different from what is on here. Also check the version of jsr305 and modify the version as needed.
+Find ```jsr305/```. There should be 2 results. Add ```,%(DirJars)s/libraries/ca/weblite/java-objc-bridge/1.1/java-objc-bridge-1.1.jar``` to the end of the first line (ClassPathClient). **Also** append ```,%(DirJars)s/libraries/org/jetbrains/annotations/24.0.1/annotations-24.0.1.jar``` to the end of both lines. Now, check joined.fernflower.libs.txt for the specific version of java-objc-bridge and annotations, and replace the version strings if they are different from what is on here. Do the same for the jsr305 library.
 
 Search for ```IgnorePkg```. Add ```,joptsimple,META-INF``` to the end of that line. This is only to deal with extra library class files in the server JAR.
 
 Delete the line starting with ```UpdateUrl```.
 
-Find ```SpecialSource```, below the section that starts with ```[COMMANDS]```. Currently it links to specialsource.jar, so change it to vignette.jar if on 1.17.x, otherwise change it to ForgeAutoRenamingTool.jar for 1.18+. MCInjector has no replacement, so it isn't necessary to change the line above.
+Find ```SpecialSource```, below the section that starts with ```[COMMANDS]```. Currently it links to specialsource.jar, so change it to ForgeAutoRenamingTool.jar. MCInjector has no replacement, so it isn't necessary to change the line above.
 
 Find ```CmdSS```. For **1.17.x only**, replace everything after the equals sign with ```%s -jar %s --jar-in {input} --jar-out {output} --mapping-format tsrg2 --mappings {mappings} --fernflower-meta --cfg {libraries} --create-inits --fix-param-annotations```.
 
