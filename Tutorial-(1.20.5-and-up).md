@@ -150,18 +150,9 @@ def addserverlibs(folder, liblist):
     return liblist
 ```
 
-If your default Java installation is too old, you'll need to point the Java path to a new version of Java. Download the latest JDK 17 compressed archive and extract it a folder. Now search for ```self.cmdjavac =```, replacing that with ```self.cmdjavac = r'"YOUR_JDK_PATH\bin\javac"'```, where YOUR_JDK_PATH is the path to Java 17. Now go to ```self.cmdjava =``` and replace that with ```self.cmdjava = r'"YOUR_JDK_PATH\bin\java"'```, also setting YOUR_JDK_PATH.
+If your default Java installation is too old, you'll need to point the Java path to a new version of Java. Download the latest JDK 21 compressed archive and extract it a folder. Now search for ```self.cmdjavac =```, replacing that with ```self.cmdjavac = r'"YOUR_JDK_PATH\bin\javac"'```, where YOUR_JDK_PATH is the path to Java 21. Now go to ```self.cmdjava =``` and replace that with ```self.cmdjava = r'"YOUR_JDK_PATH\bin\java"'```, also setting YOUR_JDK_PATH.
 
-For 1.18+, the JAR signature needs to be removed before decompilation. Search for ```c = zip_in.read(i.filename)``` and add the following four lines below (be sure the indentation is correct):
-
-```
-if i.filename == 'META-INF/MANIFEST.MF':
-    c = 'Manifest-Version: 1.0\nMain-Class: net.minecraft.client.Main\n\n'
-if i.filename.startswith('META-INF/MOJANGCS'):
-    continue
-```
-
-For 1.19 and above, find `if not os.path.exists(self.dirnatives):` and delete that line and two lines below.
+Find `if not os.path.exists(self.dirnatives):` and delete that line and two lines below.
 
 ## mcp.py
 This file is located at mcp940/runtime/mcp.py.
@@ -176,7 +167,7 @@ Find ```Creating renamed srg```. Delete that line and the line below.
 Find ```commands.setupjsr305()``` and delete it. Moving extra libraries is already handled by the fixer tool.
 
 ## Conclusion
-At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere. Be sure to use the latest version of JDK 17, as earlier versions have some compilation issues in 1.18.x.
+At this point, you should run decompile.bat and everything should work properly. If it didn't, that means that you probably messed up somewhere.
 
 Since the official mappings were used, there should be no issues with the resulting code, provided you configured your IDE to use the correct Java version.
 
