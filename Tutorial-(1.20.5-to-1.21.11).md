@@ -1,7 +1,7 @@
 **Note: VERSION refers to the version you want to decompile, like 1.20.5.**
 
 ## Starting Up
-**This guide is for versions 1.20.5 and up, but has only been tested up to 1.21.1.**
+**This guide is for versions 1.20.5-1.21.11.**
 
 The first thing you want to do is to download mcp940.zip (https://minecraft.wiki/w/Tutorials/Programs_and_editors/Mod_Coder_Pack#Downloads). Extract the zip file to a folder and open up mcp940/conf/version.cfg. Replace 9.40 with something else (e.g. 9.41) and set the client and server version to the version you want to decompile. This will serve as a starting point for our custom fixes.
 
