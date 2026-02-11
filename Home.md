@@ -1,6 +1,6 @@
 Welcome to the MCPFixer wiki!
 
-MCPFixer is only needed for versions 1.13 and up. Do not follow this tutorial if you are dealing with versions 1.12.2 and below.
+MCPFixer is only needed from versions 1.13 to 1.21.11. If you are dealing with versions 1.12.2 and below, simply select the correct MCP version from the wiki (https://minecraft.wiki/w/Tutorial:Programs_and_editors/Mod_Coder_Pack#Downloads). If you are dealing with versions released from 2026 on with the new versioning format, you do not need this tool, as there is no obfuscation to handle.
 
 This tutorial has a **lot** of steps to follow. If you want to decompile Minecraft quickly, use this alternative instead: https://github.com/Hexeption/MCP-Reborn
 
